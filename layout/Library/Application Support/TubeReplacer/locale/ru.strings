@@ -1,0 +1,37 @@
+// do you speak a language that isn't already here? translate this file yourself, then send me a PR!
+// translation done by starphighter
+
+// категории в боковой панели
+category.film_name = "Фильмы и анимация";
+category.autos_name = "Транспорт";
+category.music_name = "Музыка";
+category.animals_name = "Животные";
+category.sports_name = "Спорт";
+category.travel_name = "Путешествия и события";
+category.games_name = "Компьютерные игры";
+category.comedy_name = "Юмор";
+category.people_name = "Люди и блоги";
+category.news_name = "Новости и политика";
+category.entertainment_name = "Развлечения";
+category.education_name = "Образование";
+category.howto_name = "Хобби и стиль";
+category.nonprofit_name = "Общественная деятельность";
+category.tech_name = "Наука и техника";
+
+login.select_account = "Выберите аккаунт";
+login.please_wait = "Пожалуйста, подождите...";
+login.something_went_wrong = "Что-то пошло не так. %@";
+login.loading = "Загрузка...";
+
+// botguard - анти бот система ютуба
+botguard.integrity_fail = "Проверка целостности botguard провалилась! Проигрывание через SABR может не сработать.";
+botguard.scrambled_json_fail = "Задаче дешифрации potoken неудалось получить корректный вывод.";
+botguard.challenge_json_fail = "Задаче potoken неудалось получить корректный вывод.";
+botguard.ytcfg_regex_fail = "botguard не удалось найти ytcfg.";
+
+nsig.missing_js_on_use = "Не удалось получить n/sig вовремя!. Проигрывание видео может не сработать. попробуйте снова или переключитесь на режим 360p.";
+nsig.webview_not_started = "n/sig некорректно запустился! Проигрывание видео может не сработать.";
+nsig.error_occured ="Возникла ошибка во время дешифрации n/sig. Проигрывание видео может не сработать. %@";
+nsig.no_solution = "n/sig не удалось ничего вывести. Проигрывание видео может не сработать.";
+
+migration.failed = "Автоматическая миграция провалилась! Проверьте ЧаВо в странице твика в Cydia.";

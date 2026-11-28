@@ -1,0 +1,4 @@
+// translation done by starphighter
+
+settings.quality.header = "Настройки качества";
+settings.quality.notes = "Настройки качества могут быть отвергнуты если одно из выбранных качеств недоступено.\nЕсть эффект только на HQ потоках.";
