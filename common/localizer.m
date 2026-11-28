@@ -3,7 +3,7 @@
 static NSDictionary *localizationData = nil;
 
 void loadLocalizationData() {
-    NSArray<NSString *> *availableLanguages = @[@"en", @"es"];
+    NSArray<NSString *> *availableLanguages = @[@"en", @"es", @"ru"];
     for (NSString *language in [NSBundle preferredLocalizationsFromArray:availableLanguages]) {
         NSDictionary *localeDataTemp = [NSDictionary dictionaryWithContentsOfFile:[NSString stringWithFormat:@"/Library/Application Support/TubeReplacer/locale/%@.strings", language]];
         if (localeDataTemp != nil) {
