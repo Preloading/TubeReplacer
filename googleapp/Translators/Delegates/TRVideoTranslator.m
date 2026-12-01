@@ -401,10 +401,10 @@
             NSString *subtitleText = track[@"name"][@"runs"][0][@"text"];
             if (subtitleText == nil)
                 subtitleText = track[@"name"][@"simpleText"];
-            if ([version() isEqualToString:@"2.0.0"]) {
-                [subtitleTracks addObject:[[NSClassFromString(@"YTSubtitlesTrack") alloc] initWithLanguageCode:track[@"languageCode"] languageName:subtitleText trackName:[NSURL URLWithString:subtitleURL] format:@"ass"]];
-            } else {
+            if ([version() isEqualToString:@"1.0.0"] || [version() isEqualToString:@"1.0.1"] || [version() isEqualToString:@"1.1.0"] || [version() isEqualToString:@"1.2.1"] || [version() isEqualToString:@"1.3.0"] || [version() isEqualToString:@"1.4.0"]) {
                 [subtitleTracks addObject:[[NSClassFromString(@"YTSubtitlesTrack") alloc] initWithLanguageCode:track[@"languageCode"] languageName:subtitleText trackName:[NSURL URLWithString:subtitleURL]]];
+            } else {
+                [subtitleTracks addObject:[[NSClassFromString(@"YTSubtitlesTrack") alloc] initWithLanguageCode:track[@"languageCode"] languageName:subtitleText trackName:[NSURL URLWithString:subtitleURL] format:@"ass"]];
             }
         }
     }
@@ -544,7 +544,7 @@
             liveEventURL:nil
             currentViewers:39
         ];
-    } else {
+    } else if ([version() isEqualToString:@"1.4.0"] || [version() isEqualToString:@"2.0.0"]) {
         video = [[NSClassFromString(@"YTVideo") alloc] 
             initWithID:videoId
             title:[TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.title"]
@@ -560,6 +560,41 @@
             ratingAllowed:ratingAllowed
             state:videoState
             streams:ytStreams
+            thumbnailURLs:thumbnails
+            subtitlesTracksURL:subtitleTracks ? subtitleTracks : nil
+            commentsAllowed:YES
+            commentsURL:videoId
+            commentsCountHint:2147483647
+            relatedURL:videoId
+            claimed:NO
+            monetized:NO
+            monetizedCountries:@[]
+            listed:isListed
+            categoryLabel:@"Gaming"
+            categoryTerm:category ?: @"Unknown"
+            adultContent:NO
+            editURL:nil
+            paidContent:NO
+            privateContent:isPrivate
+            videoPro:nil
+            liveEventURL:nil
+            currentViewers:39
+        ];
+    } else {
+        video = [[NSClassFromString(@"YTVideo") alloc] 
+            initWithID:videoId
+            title:[TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.title"]
+            description:[TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.shortDescription"]
+            uploaderDisplayName:[TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.author"]
+            uploaderChannelID:[TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.channelId"]
+            uploadedDate:uploadDate
+            publishedDate:publishDate
+            duration:duration
+            viewCount:viewCount
+            likesCount:likesCount
+            dislikesCount:0
+            ratingAllowed:ratingAllowed
+            state:videoState
             thumbnailURLs:thumbnails
             subtitlesTracksURL:subtitleTracks ? subtitleTracks : nil
             commentsAllowed:YES
@@ -980,7 +1015,7 @@
             videoPro:nil
             liveEventURL:nil
             currentViewers:0];
-    } else {
+    } else if ([version() isEqualToString:@"2.0.0"]) {
         video = [[NSClassFromString(@"YTVideo") alloc] 
             initWithID:videoId
             title:title
@@ -996,6 +1031,40 @@
             ratingAllowed:YES
             state:videoState
             streams:@[[NSClassFromString(@"YTStream") streamWithURL:[NSURL fileURLWithPath:@"https://google.com"] MIMEType:@"video/mp4" format:1]]
+            thumbnailURLs:thumbnails
+            subtitlesTracksURL:nil
+            commentsAllowed:YES
+            commentsURL:videoId
+            commentsCountHint:0
+            relatedURL:videoId
+            claimed:NO
+            monetized:NO
+            monetizedCountries:@[]
+            listed:YES // TODO: this should be easy enough to implement properly
+            categoryLabel:@"Gaming"
+            categoryTerm:@"Unknown"
+            adultContent:NO
+            editURL:nil
+            paidContent:NO
+            privateContent:NO // todo: should also be easy enough to implement
+            videoPro:nil
+            liveEventURL:nil
+            currentViewers:0];
+    } else { // 2.1.0
+        video = [[NSClassFromString(@"YTVideo") alloc] 
+            initWithID:videoId
+            title:title
+            description:@""
+            uploaderDisplayName:uploaderName
+            uploaderChannelID:channelId ?: @""
+            uploadedDate:uploadDate
+            publishedDate:uploadDate
+            duration:duration
+            viewCount:views
+            likesCount:0
+            dislikesCount:0
+            ratingAllowed:YES
+            state:videoState
             thumbnailURLs:thumbnails
             subtitlesTracksURL:nil
             commentsAllowed:YES

@@ -134,7 +134,7 @@
 	}
 }
 
-// 2.x
+// 2.0
 -(void)authenticationDidChangeWithAuth:(id)authentication
 {
 	[self setValue:@(authentication != nil) forKey:@"_isAuthenticated"];
@@ -154,4 +154,30 @@
 		[self addCategories];
 	}
 }
+
+// 2.1.0
+-(void)authenticationDidChange:(id)authentication withParams:(id)params
+{
+	[self setValue:@(authentication != nil) forKey:@"_isAuthenticated"];
+	YTUserProfile *userProfile = [self valueForKey:l(@"authenticatedUserProfile")];
+	[self setValue:nil forKey:l(@"authenticatedUserProfile")];
+	[userProfile release];
+	[self setValue:@([(NSNumber*)[self valueForKey:@"_authenticationChangedCount"] intValue]+1) forKey:@"_authenticationChangedCount"];
+
+	if ([[self valueForKey:@"_isAuthenticated"] intValue] == 1)
+	{
+		[self retrieveAuthenticatedUserProfile];
+		YTGDataRequestFactory *GDataRequestFactory = [self valueForKey:@"_GDataRequestFactory"];
+		id guideTableView = [(YTGuideTableView*)[self valueForKey:@"_guideTableView"] cellForAccount];
+		[self updateAccountCell:guideTableView];
+		YTGuideEntry *accountEntry = [self valueForKey:@"_accountEntry"];
+		NSString *accessibilityText = localizedStringForKey(@"guide.account_loggedin.access");
+		[accountEntry setAccessibilityLabel:accessibilityText];
+		id subscriptionsRequest = [GDataRequestFactory requestForMySubscriptionsWithAuth:authentication];
+		[self makeRequest:subscriptionsRequest serviceSelector:@selector(makeMySubscriptionsRequest:responseBlock:errorBlock:)];
+	} else {
+		[self addCategories];
+	}
+}
+
 %end

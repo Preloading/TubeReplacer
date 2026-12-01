@@ -4,6 +4,7 @@
 // Comment translator implementation
 
 #import "TRCommentTranslator.h"
+#include <Foundation/NSObjCRuntime.h>
 #import "TRJSONUtils.h"
 #import "../appheaders.h"
 #import "../general.h"

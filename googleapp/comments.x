@@ -105,6 +105,26 @@
 
 %end
 
+%hook YTCommentPageParser 
+
+-(id)parseElement:(NSDictionary*)body error:(NSError *)error {
+    if ([body isKindOfClass:[NSDictionary class]]) {
+        TRCommentTranslator *translator = [[[TRCommentTranslator alloc] init] autorelease];
+        NSError *translatorError = nil;
+        id comment = [translator translateJSON:body error:&translatorError];
+        
+        if (translatorError) {
+            NSLog(@"TRCommentTranslator error: %@", translatorError);
+        }
+        
+        return comment;
+    }
+    
+    NSLog(@"YTCommentParser: input is not NSDictionary");
+    return nil;
+}
+%end
+
 %hook YTCommentsFeedTableSectionController
 -(void)setHeaderCellCommentsCount:(uint64_t)commentCount {
     if (commentCount == 2147483647) {
