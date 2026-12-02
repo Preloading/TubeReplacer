@@ -14,7 +14,7 @@ NSString *PreferencesGetVideoStreamPreference(NSDictionary* preferences) {
     id value = [preferences objectForKey:@"StreamType"]; 
     
     if (value == nil || value == [NSNull null]) {
-        return @"android";
+        return @"web";
     }
     
     return value;
