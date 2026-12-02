@@ -1,0 +1,36 @@
+// do you speak a language that isn't already here? translate this file yourself, then send me a PR!
+
+// categories in the side panel. these were previously fetched & localized server side, you may be able to find the original version if you search hard enough in your language
+category.film_name = "الأفلام والرسوم المتحركة";
+category.autos_name = "السيارات والمركبات";
+category.music_name = "موسيقى";
+category.animals_name = "الحيوانات الأليفة والحيوانات البرية";
+category.sports_name = "رياضة";
+category.travel_name = "السفر والاحداث";
+category.games_name = "الألعاب";
+category.comedy_name = "الكوميديا";
+category.people_name = "الأشخاص والمدونات";
+category.news_name = "الاخبار والسياسة";
+category.entertainment_name = "الترفيه";
+category.education_name = "التعليم";
+category.howto_name = "الأسلوب والارشادات";
+category.nonprofit_name = "المنظمات الغير ربحية والنشاط";
+category.tech_name = "العلوم والتكنولوجيا";
+
+login.select_account = "اختر حسابك";
+login.please_wait = "يرجى الانتظار...";
+login.something_went_wrong = "حدث خطأ ما. %@";
+login.loading = "جارٍ التحميل...";
+
+// botguard is a system from youtube to prevent bots
+botguard.integrity_fail = "فشل فحص botguard! قد لا يعمل التشغيل عبر SABR.";
+botguard.scrambled_json_fail = "فشل فك تشفير تحدي potoken ولم يتم الحصول على المخرجات الصحيحة";
+botguard.challenge_json_fail = "فشل تحدي potoken ولم يتم الحصول على المخرجات الصحيحة";
+botguard.ytcfg_regex_fail = "تعذر على botguard العثور على ytcfg";
+
+nsig.missing_js_on_use = "تعذر جلب n/sig في الوقت المناسب، وقد لا يعمل التشغيل. حاول مرة أخرى أو انتقل إلى بث بجودة 360p";
+nsig.webview_not_started = "تعذّر تشغيل n/sig بشكل صحيح! قد لا يعمل التشغيل.";
+nsig.error_occured ="حدث خطأ أثناء فك تشفير nsig. قد لا يعمل التشغيل. %@";
+nsig.no_solution = "لم يُنتج n/sig أي مخرجات. قد لا يعمل التشغيل.";
+
+migration.failed = "فشل الترحيل التلقائي! راجع الأسئلة الشائعة في صفحة السيديا لمعرفة الحل.";

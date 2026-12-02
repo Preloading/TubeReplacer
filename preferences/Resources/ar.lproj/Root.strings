@@ -1,0 +1,75 @@
+// categories
+category.film_name = "الأفلام والرسوم المتحركة";
+category.autos_name = "السيارات والمركبات";
+category.music_name = "موسيقى";
+category.animals_name = "الحيوانات الأليفة والحيوانات البرية";
+category.sports_name = "رياضة";
+category.travel_name = "السفر والاحداث";
+category.games_name = "الألعاب";
+category.comedy_name = "الكوميديا";
+category.people_name = "الأشخاص والمدونات";
+category.news_name = "الاخبار والسياسة";
+category.entertainment_name = "الترفيه";
+category.education_name = "التعليم";
+category.howto_name = "الأسلوب والارشادات";
+category.nonprofit_name = "المنظمات الغير ربحية والنشاط";
+category.tech_name = "العلوم والتكنولوجيا";
+
+
+// settings panel
+
+// this is what it is referred to internally
+settings.category.term.trending = "المحتوى الرائج";
+settings.category.term.film = "أفلام";
+settings.category.term.autos = "المركبات";
+settings.category.term.music = "موسيقى";
+settings.category.term.animals = "الحيوانات";
+settings.category.term.sports = "الرياضة";
+settings.category.term.travel = "السفر";
+settings.category.term.games = "ألعاب";
+settings.category.term.comedy = "الكوميديا";
+settings.category.term.people = "الأشخاص";
+settings.category.term.news = "الأخبار";
+settings.category.term.entertainment = "الترفيه";
+settings.category.term.education = "التعليم";
+settings.category.term.howto = "الإرشادات";
+settings.category.term.nonprofit = "غير ربحي";
+settings.category.term.tech = "التقنية";
+
+
+settings.feeds.header = "الصفحات";
+settings.feeds.note = "لقوائم التشغيل، ابدأ بـ VL ثم ضع معرّف قائمة التشغيل من الرابط";
+settings.feeds.browse_id = "معرّف التصفح";
+settings.feeds.name = "الاسم";
+settings.feeds.hides_when_blank = "(يُخفى عند تركه فارغًا)";
+
+settings.feeds.reset_categories = "إعادة ضبط إعدادات الأقسام";
+
+settings.video.header = "الفيديو";
+settings.video.settings_notes = "جميع بثوث الجودة العالية تدعم SABR.\nنسخة الويب والويب للجوال فقط يمكنها تشغيل الفيديوهات الخاصة.\nفي الجلب المخصص، يتم استبدال %v بمعرّف الفيديو.\nلاستخدام خادم TubeRepair مخصص: https://tuberepair.server.lol/getvideo/%v\nالتشغيل في الخلفية متاح حالياً لإصدارات 1.2.1-2.0.0 فقط.";
+settings.video.stream = "بث الفيديو";
+
+settings.video.stream.web = "HQ (ويب)";
+settings.video.stream.mweb = "HQ (ويب الجوال)";
+settings.video.stream.visionos = "Adaptive (visionOS)";
+settings.video.stream.android = "360p (Android)";
+settings.video.stream.androidvr = "360p (Android VR)";
+settings.video.stream.tuberepair = "خادم tuberepair من kevinf100";
+settings.video.stream.custom = "رابط مخصص";
+settings.video.stream.custom_url_label = "رابط البث المخصص";
+
+settings.video.enter_quality_options = "خيارات الجودة";
+settings.video.allow_sabr = "تفعيل SABR";
+settings.video.allow_hls = "تفعيل HLS";
+settings.video.respect_youtube_backoff = "احترام تأخير يوتيوب";
+settings.video.allow_background_play = "التشغيل في الخلفية";
+settings.video.allow_dubbed_audio = "استخدام الصوت المدبلج";
+
+settings.misc.header = "إعدادات متنوعة";
+settings.misc.allow_returnyoutubedislikes = "استخدام RYTDL";
+settings.misc.allow_video_stats = "تفعيل إحصائيات الفيديو"; 
+
+settings.experimental.header = "إعدادات تجريبية";
+settings.experimental.disclaimer = "لن يتم تقديم أي دعم لهذه الإعدادات";
+settings.experimental.show_live_content = "إظهار المحتوى المباشر";
+settings.experimental.super_secret_settings = "خيارات التصحيح السرية";

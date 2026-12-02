@@ -1,0 +1,75 @@
+// categories
+category.film_name = "Filmes e Animação";
+category.autos_name = "Automóveis e Veículos";
+category.music_name = "Música";
+category.animals_name = "Pets e Animais";
+category.sports_name = "Esportes";
+category.travel_name = "Viagem";
+category.games_name = "Jogos";
+category.comedy_name = "Comédia";
+category.people_name = "Pessoas e Blogs";
+category.news_name = "Notícias & Política";
+category.entertainment_name = "Entretenimento";
+category.education_name = "Educação";
+category.howto_name = "Faça Você Mesmo e Estilo";
+category.nonprofit_name = "Organizações Sem Fins Lucrativos e Ativismo";
+category.tech_name = "Ciência & Tecnologia";
+
+
+// settings panel
+
+// this is what it is referred to internally
+settings.category.term.trending = "Tendências";
+settings.category.term.film = "Filmes";
+settings.category.term.autos = "Automóveis";
+settings.category.term.music = "Música";
+settings.category.term.animals = "Animais";
+settings.category.term.sports = "Esportes";
+settings.category.term.travel = "Viagem";
+settings.category.term.games = "Jogos";
+settings.category.term.comedy = "Comédia";
+settings.category.term.people = "Pessoas";
+settings.category.term.news = "Notícias";
+settings.category.term.entertainment = "Entretenimento";
+settings.category.term.education = "Educação";
+settings.category.term.howto = "Faça Você Mesmo";
+settings.category.term.nonprofit = "Organizações Sem Fins Lucrativos";
+settings.category.term.tech = "Tecnologia";
+
+
+settings.feeds.header = "Feeds";
+settings.feeds.note = "Para playlists, comece com VL e, em seguida, insira o ID da playlist que consta na URL.";
+settings.feeds.browse_id = "Procurar ID";
+settings.feeds.name = "Nome";
+settings.feeds.hides_when_blank = "(oculta quando vazio)";
+
+settings.feeds.reset_categories = "Redefinir configurações da categoria";
+
+settings.video.header = "Vídeo";
+settings.video.settings_notes = "Todos os streams em alta qualidade (HQ) possuem suporte ao SABR.\nApenas as versões para web e web móvel permitem a reprodução de vídeos privados.\nPara a busca personalizada, o marcador %v é substituído pelo ID do vídeo.\nPara utilizar um servidor TubeRepair personalizado, use: https://tuberepair.server.lol/getvideo/%v.\nA reprodução em segundo plano está disponível, por enquanto, apenas nas versões 1.2.1 a 2.0.0.";
+settings.video.stream = "Transmissão de vídeo";
+
+settings.video.stream.web = "HQ (web)";
+settings.video.stream.mweb = "HQ (web móvel)";
+settings.video.stream.visionos = "Adaptável (visionOS)";
+settings.video.stream.android = "360p (Android)";
+settings.video.stream.androidvr = "360p (Android VR)";
+settings.video.stream.tuberepair = "Servidor tuberepair do kevinf100";
+settings.video.stream.custom = "URL personalizada";
+settings.video.stream.custom_url_label = "URL de transmissão personalizada";
+
+settings.video.enter_quality_options = "Opções de qualidade";
+settings.video.allow_sabr = "Ativar SABR";
+settings.video.allow_hls = "Ativar HLS";
+settings.video.respect_youtube_backoff = "Respeite o tempo de espera do YouTube";
+settings.video.allow_background_play = "Reprodução em segundo plano";
+settings.video.allow_dubbed_audio = "Use áudio dublado";
+
+settings.misc.header = "Configurações diversas";
+settings.misc.allow_returnyoutubedislikes = "Use o RYTDL";
+settings.misc.allow_video_stats = "Ativar estatísticas do vídeo"; 
+
+settings.experimental.header = "Configurações experimentais";
+settings.experimental.disclaimer = "Não será oferecido suporte para estas configurações.";
+settings.experimental.show_live_content = "Exibir conteúdo ao vivo";
+settings.experimental.super_secret_settings = "Opções de depuração ultrassecretas";

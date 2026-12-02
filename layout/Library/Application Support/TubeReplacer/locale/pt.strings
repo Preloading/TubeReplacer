@@ -1,0 +1,36 @@
+// do you speak a language that isn't already here? translate this file yourself, then send me a PR!
+
+// categorias no painel lateral. las eram obtidas e localizadas anteriormente no servidor; você pode conseguir encontrar a versão original se procurar bastante no seu idioma
+category.film_name = "Filmes e Animação";
+category.autos_name = "Automóveis e Veículos";
+category.music_name = "Música";
+category.animals_name = "Pets e Animais";
+category.sports_name = "Esportes";
+category.travel_name = "Viagem";
+category.games_name = "Jogos";
+category.comedy_name = "Comédia";
+category.people_name = "Pessoas e Blogs";
+category.news_name = "Notícias e Política";
+category.entertainment_name = "Entretenimento";
+category.education_name = "Educação";
+category.howto_name = "Estilo e Faça Você Mesmo";
+category.nonprofit_name = "Organizações Sem Fins Lucrativos e Ativismo";
+category.tech_name = "Ciência e Tecnologia";
+
+login.select_account = "Escolher uma conta";
+login.please_wait = "Aguarde...";
+login.something_went_wrong = "Algo deu errado. %@";
+login.loading = "Carregando...";
+
+// o botguard é um sistema do YouTube para evitar bots
+botguard.integrity_fail = "Falha no desafio de integridade do botguard! A reprodução via SABR pode não funcionar.";
+botguard.scrambled_json_fail = "Falha no desafio de JSON embaralhado (potoken); garanta que o resultado retornado seja correto";
+botguard.challenge_json_fail = "Falha no desafio do potoken; garanta que o resultado retornado seja correto";
+botguard.ytcfg_regex_fail = "O botguard não conseguiu localizar o ytcfg";
+
+nsig.missing_js_on_use = "Falha ao carregar o n/sig a tempo. A reprodução pode não funcionar. Tente novamente ou mude para um fluxo de 360p";
+nsig.webview_not_started = "Falha ao iniciar o n/sig corretamente! A reprodução pode não funcionar.";
+nsig.error_occured = "Ocorreu um erro durante a decifração do n/sig. A reprodução pode não funcionar. %@";
+nsig.no_solution = "O n/sig não retornou nenhuma saída. A reprodução pode não funcionar.";
+
+migration.failed = "A migração automática falhou! Confira o FAQ na página do Cydia para encontrar uma solução.";
