@@ -1,75 +1,75 @@
 // categories
 category.film_name = "Film & Animation";
-category.autos_name = "Autos & Vehicles";
+category.autos_name = "Autos & Véhicule";
 category.music_name = "Music";
-category.animals_name = "Pets & Animals";
+category.animals_name = "Animaux";
 category.sports_name = "Sports";
-category.travel_name = "Travel";
+category.travel_name = "Voyage";
 category.games_name = "Gaming";
-category.comedy_name = "Comedy";
-category.people_name = "People & Blogs";
-category.news_name = "News & Politics";
-category.entertainment_name = "Entertainment";
+category.comedy_name = "Comédie";
+category.people_name = "Personnes & Blogs";
+category.news_name = "Infos & Politique";
+category.entertainment_name = "Divertissement";
 category.education_name = "Education";
-category.howto_name = "Howto & Style";
-category.nonprofit_name = "Nonprofits & Activism";
-category.tech_name = "Science & Technology";
+category.howto_name = "Comment Faire & Style";
+category.nonprofit_name = "Activisme";
+category.tech_name = "Science & Technologie";
 
 
 // settings panel
 
 // this is what it is referred to internally
-settings.category.term.trending = "Trending";
+settings.category.term.trending = "Tendance";
 settings.category.term.film = "Film";
 settings.category.term.autos = "Autos";
 settings.category.term.music = "Music";
-settings.category.term.animals = "Animals";
+settings.category.term.animals = "Animaux";
 settings.category.term.sports = "Sports";
-settings.category.term.travel = "Travel";
-settings.category.term.games = "Games";
-settings.category.term.comedy = "Comedy";
-settings.category.term.people = "People";
-settings.category.term.news = "News";
-settings.category.term.entertainment = "Entertainment";
+settings.category.term.travel = "Voyage";
+settings.category.term.games = "Jeux";
+settings.category.term.comedy = "Comedie";
+settings.category.term.people = "Personnes";
+settings.category.term.news = "Infos";
+settings.category.term.entertainment = "Divertissement";
 settings.category.term.education = "Education";
-settings.category.term.howto = "Howto";
-settings.category.term.nonprofit = "Nonprofit";
+settings.category.term.howto = "Comment Faire";
+settings.category.term.nonprofit = "Bénévolat";
 settings.category.term.tech = "Tech";
 
 
-settings.feeds.header = "Feeds";
-settings.feeds.note = "For playlists, start with VL, then put the playlist ID from the URL";
-settings.feeds.browse_id = "Browse ID";
-settings.feeds.name = "Name";
-settings.feeds.hides_when_blank = "(hides when blank)";
+settings.feeds.header = "Flux";
+settings.feeds.note = "Pour les playlists, commencez par VL, puis indiquez l'ID de la playlist figurant dans l'URL";
+settings.feeds.browse_id = "Navigation ID";
+settings.feeds.name = "Nom";
+settings.feeds.hides_when_blank = "(se cache quand est vide)";
 
-settings.feeds.reset_categories = "Reset Category Settings";
+settings.feeds.reset_categories = "Réinitialiser les paramètres de catégorie";
 
 settings.video.header = "Video";
-settings.video.settings_notes = "HQ streams all have SABR support.\nOnly web & mobile web are capable of playing private videos.\nFor custom fetching, %v gets replaced with the video id.\nTo use a custom TubeRepair server: https://tuberepair.server.lol/getvideo/%v\nBackground Playback is only for 1.2.1-2.0.0 for now.";
+settings.video.settings_notes = "Tous les flux HQ prennent en charge SABR.\nSeuls les navigateurs web et mobiles permettent de lire les vidéos privées.\nPour une récupération personnalisée, %v est remplacé par l'ID de la vidéo.\nPour utiliser un serveur TubeRepair personnalisé : https://tuberepair.server.lol/getvideo/%v\nLa lecture en arrière-plan est actuellement disponible uniquement pour les versions 1.2.1 à 2.0.0.";
 settings.video.stream = "Video Stream";
 
 settings.video.stream.web = "HQ (web)";
-settings.video.stream.mweb = "HQ (mobile web)";
+settings.video.stream.mweb = "HQ (web mobile)";
 settings.video.stream.visionos = "Adaptive (visionOS)";
 settings.video.stream.android = "360p (Android)";
 settings.video.stream.androidvr = "360p (Android VR)";
-settings.video.stream.tuberepair = "kevinf100's tuberepair server";
-settings.video.stream.custom = "Custom URL";
+settings.video.stream.tuberepair = "kevinf100 tuberepair server";
+settings.video.stream.custom = "URL Custom";
 settings.video.stream.custom_url_label = "Custom Stream URL";
 
-settings.video.enter_quality_options = "Quality Options";
-settings.video.allow_sabr = "Enable SABR";
-settings.video.allow_hls = "Enable HLS";
+settings.video.enter_quality_options = "Options de qualité";
+settings.video.allow_sabr = "Activer SABR";
+settings.video.allow_hls = "Activer HLS";
 settings.video.respect_youtube_backoff = "Respect YT backoff";
-settings.video.allow_background_play = "Background Playback";
-settings.video.allow_dubbed_audio = "Use dubbed audio";
+settings.video.allow_background_play = "Lecture arrière-plan";
+settings.video.allow_dubbed_audio = "Utiliser l'audio doublé";
 
 settings.misc.header = "Misc Settings";
-settings.misc.allow_returnyoutubedislikes = "Use RYTDL";
-settings.misc.allow_video_stats = "Enable Video Stats"; 
+settings.misc.allow_returnyoutubedislikes = "Utiliser RYTDL";
+settings.misc.allow_video_stats = "Activer les statistiques vidéo; 
 
-settings.experimental.header = "Experimental Settings";
-settings.experimental.disclaimer = "No support will be given for these settings";
-settings.experimental.show_live_content = "Show live content";
-settings.experimental.super_secret_settings = "Super Secret Debug Options";
+settings.experimental.header = "Paramètres experimentales";
+settings.experimental.disclaimer = "Aucun support ne sera fourni pour ces paramètres";
+settings.experimental.show_live_content = "Afficher le contenu en direct";
+settings.experimental.super_secret_settings = "Options de débogage super secrètes";
