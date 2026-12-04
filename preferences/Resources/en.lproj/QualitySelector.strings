@@ -1,2 +1,2 @@
-settings.quality.header = "Quality Selector";
-settings.quality.notes = "The quality selector may be overridden if none of the selected qualities are available.\nThis only has effect on HQ streams.";
+settings.quality.header = "Sélecteur de qualité";
+settings.quality.notes = "Le sélecteur de qualité peut être désactivé si aucune des qualités sélectionnées n'est disponible.\nCeci n'a d'effet que sur les flux HQ.";
