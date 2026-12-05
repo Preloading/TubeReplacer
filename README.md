@@ -35,9 +35,9 @@ There are a few ways you can contact me
 - rob9315 - implemented background playback for 1.4.0-2.0.0
 
 ### Localizers
-Spanish - @nic0shub aka fishyloading
-Russian - starphighter
-Arabic - Mohammed aka @ios6.1.31
-Portuguesse - Unc0v3RGD
-French - Ryan aka n5ugs
-Vietnam - Thinh aka tungtungsahur_76313
+- Spanish - @nic0shub aka fishyloading
+- Russian - starphighter
+- Arabic - Mohammed aka @ios6.1.31
+- Portuguesse - Unc0v3RGD
+- French - Ryan aka n5ugs
+- Vietnam - Thinh aka tungtungsahur_76313
