@@ -36,3 +36,8 @@ There are a few ways you can contact me
 
 ### Localizers
 Spanish - @nic0shub aka fishyloading
+Russian - starphighter
+Arabic - Mohammed aka @ios6.1.31
+Portuguesse - Unc0v3RGD
+French - Ryan aka n5ugs
+Vietnam - Thinh aka tungtungsahur_76313
