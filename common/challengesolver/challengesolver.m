@@ -21,6 +21,7 @@ static TRPOTokenSolver *_sharedInstance = nil;
 
 -(void)dealloc {
     if (_webView) [_webView release];
+    if (_userAgent) [_userAgent release];
 
     if (_messageId) [_messageId release];
     if (_safeScript) [_safeScript release];

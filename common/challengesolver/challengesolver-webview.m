@@ -40,6 +40,8 @@
 
             [window addSubview:self.webView];
 
+            self.userAgent = [self.webView stringByEvaluatingJavaScriptFromString:@"navigator.userAgent"];
+
             [self.webView loadHTMLString:html
                                 baseURL:[NSURL URLWithString:@"https://www.youtube.com"]];
         });
