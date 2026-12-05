@@ -1,0 +1,36 @@
+// do you speak a language that isn't already here? translate this file yourself, then send me a PR!
+
+// categories in the side panel. these were previously fetched & localized server side, you may be able to find the original version if you search hard enough in your language
+category.film_name = "Film & Animation";
+category.autos_name = "Autos & Véhicule";
+category.music_name = "Music";
+category.animals_name = "Animaux";
+category.sports_name = "Sports";
+category.travel_name = "Voyage";
+category.games_name = "Gaming";
+category.comedy_name = "Comédie";
+category.people_name = "Personnes & Blogs";
+category.news_name = "Infos & Politique";
+category.entertainment_name = "Divertissement";
+category.education_name = "Education";
+category.howto_name = "Comment Faire & Style";
+category.nonprofit_name = "Activisme";
+category.tech_name = "Science & Technologie";
+
+login.select_account = "Choisissez un compte";
+login.please_wait = "Veuillez patienter...";
+login.something_went_wrong = "Quelque chose s'est mal passé. %@";
+login.loading = "Chargement...";
+
+// botguard is a system from youtube to prevent bots
+botguard.integrity_fail = "Le test d'intégrité de Botguard a échoué ! La lecture SABR risque de ne pas fonctionner.";
+botguard.scrambled_json_fail = "Le défi de désassemblage de potoken a échoué, obtenir le résultat correct";
+botguard.challenge_json_fail = "Le défi Potoken a échoué, obtenez le résultat correct";
+botguard.ytcfg_regex_fail = "Botguard n'a pas pu trouver ytcfg";
+
+nsig.missing_js_on_use = "n/sig Impossible de récupérer la vidéo à temps. La lecture risque de ne pas fonctionner. Veuillez réessayer ou passer à un flux 360p.";
+nsig.webview_not_started = "n/sig Le démarrage a échoué ! La lecture risque de ne pas fonctionner.";
+nsig.error_occured ="Une erreur s'est produite lors du déchiffrement du signal nsig. La lecture risque de ne pas fonctionner. %@";
+nsig.no_solution = "n/sig Aucun affichage possible. La lecture peut ne pas fonctionner..";
+
+migration.failed = "La migration automatique a échoué ! Consultez la FAQ sur la page Cydia pour trouver une solution.";

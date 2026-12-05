@@ -1,0 +1,2 @@
+settings.quality.header = "Sélecteur de qualité";
+settings.quality.notes = "Le sélecteur de qualité peut être désactivé si aucune des qualités sélectionnées n'est disponible.\nCeci n'a d'effet que sur les flux HQ.";
