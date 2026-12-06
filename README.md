@@ -41,3 +41,4 @@ There are a few ways you can contact me
 - Portuguesse - Unc0v3RGD
 - French - Ryan aka n5ugs
 - Vietnam - Thinh aka tungtungsahur_76313
+- Italian - iustin64

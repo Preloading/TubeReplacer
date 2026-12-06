@@ -1,0 +1,36 @@
+// do you speak a language that isn't already here? translate this file yourself, then send me a PR!
+
+// categories in the side panel. these were previously fetched & localized server side, you may be able to find the original version if you search hard enough in your language
+category.film_name = "Film e animazione";
+category.autos_name = "Auto e motori";
+category.music_name = "Musica";
+category.animals_name = "Animali";
+category.sports_name = "Sport;
+category.travel_name = "Viaggi";
+category.games_name = "Videogiochi";
+category.comedy_name = "Commedia";
+category.people_name = "Persone e blog";
+category.news_name = "Notizie e politica";
+category.entertainment_name = "Intrattenimento";
+category.education_name = "Istruzione";
+category.howto_name = "Fai da te e stile";
+category.nonprofit_name = "Non profit e attivismo";
+category.tech_name = "Scienza e tecnologia";
+
+login.select_account = "Scegli un account";
+login.please_wait = "Attendere...";
+login.something_went_wrong = "Si è verificato un errore. %@";
+login.loading = "Caricamento...";
+
+// botguard is a system from youtube to prevent bots
+botguard.integrity_fail = "Verifica integrità botguard non riuscita! La riproduzione SABR potrebbe non funzionare.";
+botguard.scrambled_json_fail = "Decodifica sfida potoken non riuscita; impossibile ottenere l'output corretto";
+botguard.challenge_json_fail = "Sfida potoken non riuscita; impossibile ottenere l'output corretto";
+botguard.ytcfg_regex_fail = "Botguard non è riuscito a trovare ytcfg";
+
+nsig.missing_js_on_use = "Botguard non è riuscito a trovare ytcfg";
+nsig.webview_not_started = "Avvio corretto di n/sig non riuscito! La riproduzione potrebbe non funzionare.";
+nsig.error_occured ="Si è verificato un errore durante la decodifica di nsig. La riproduzione potrebbe non funzionare. %@";
+nsig.no_solution = "n/sig non ha restituito alcun risultato. La riproduzione potrebbe non funzionare.";
+
+migration.failed = "Migrazione automatica non riuscita! Controlla le FAQ nella pagina Cydia per la soluzione.";

@@ -1,0 +1,2 @@
+settings.quality.header = "Selettore Qualità";
+settings.quality.notes = "Il selettore qualità può essere ignorato se nessuna delle qualità selezionate è disponibile.\nHa effetto solo sui flussi HQ..";

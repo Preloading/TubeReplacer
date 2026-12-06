@@ -1,0 +1,75 @@
+// categories
+category.film_name = "Film e animazione";
+category.autos_name = "Auto e motori";
+category.music_name = "Musica";
+category.animals_name = "Animali";
+category.sports_name = "Sport";
+category.travel_name = "Viaggi";
+category.games_name = "Videogiochi";
+category.comedy_name = "Commedia";
+category.people_name = "Persone e blog";
+category.news_name = "Notizie e politica";
+category.entertainment_name = "Intrattenimento";
+category.education_name = "Istruzione";
+category.howto_name = "Fai da te e stile";
+category.nonprofit_name = "Non profit e attivismo";
+category.tech_name = "Scienza e tecnologia";
+
+
+// settings panel
+
+// this is what it is referred to internally
+settings.category.term.trending = "Di tendenza";
+settings.category.term.film = "Film";
+settings.category.term.autos = "Auto";
+settings.category.term.music = "Musica";
+settings.category.term.animals = "Animali";
+settings.category.term.sports = "Sport";
+settings.category.term.travel = "Viaggi";
+settings.category.term.games = "Giochi";
+settings.category.term.comedy = "Commedia";
+settings.category.term.people = "Persone";
+settings.category.term.news = "Notizie";
+settings.category.term.entertainment = "Intrattenimento";
+settings.category.term.education = "Istruzione";
+settings.category.term.howto = "Fai da te";
+settings.category.term.nonprofit = "Non profit";
+settings.category.term.tech = "Tecnologia";
+
+
+settings.feeds.header = "Feed";
+settings.feeds.note = "Per le playlist, inizia con VL, poi inserisci l'ID della playlist dall'URL";
+settings.feeds.browse_id = "Sfoglia ID";
+settings.feeds.name = "Nome";
+settings.feeds.hides_when_blank = "(nasconde se vuoto)";
+
+settings.feeds.reset_categories = "Ripristina impostazioni categorie";
+
+settings.video.header = "Video";
+settings.video.settings_notes = "I flussi HQ hanno tutti il supporto SABR.\nSolo web e mobile web possono riprodurre video privati.\nPer il recupero personalizzato, %v viene sostituito con l'ID del video.\nPer usare un server TubeRepair personalizzato: [https://tuberepair.server.lol/getvideo/%v](https://tuberepair.server.lol/getvideo/%v)\nLa riproduzione in background è disponibile solo per 1.2.1-2.0.0 per ora.";
+settings.video.stream = "Flusso Video";
+
+settings.video.stream.web = "HQ (web)";
+settings.video.stream.mweb = "HQ (mobile web)";
+settings.video.stream.visionos = "Adattivo (visionOS)";
+settings.video.stream.android = "360p (Android)";
+settings.video.stream.androidvr = "360p (Android VR)";
+settings.video.stream.tuberepair = "server tuberepair di kevinﬁ100";
+settings.video.stream.custom = "URL personalizzato";
+settings.video.stream.custom_url_label = "flusso URL personalizzato";
+
+settings.video.enter_quality_options = "Opzioni qualità";
+settings.video.allow_sabr = "Abilita SABR";
+settings.video.allow_hls = "Abilita HLS";
+settings.video.respect_youtube_backoff = "Rispetta backoff YT";
+settings.video.allow_background_play = "Riproduzione in background";
+settings.video.allow_dubbed_audio = "Usa audio doppiato";
+
+settings.misc.header = "Impostazioni varie";
+settings.misc.allow_returnyoutubedislikes = "Usa RYTDL";
+settings.misc.allow_video_stats = "Abilita statistiche video"; 
+
+settings.experimental.header = "Impostazioni sperimentali";
+settings.experimental.disclaimer = "Non verrà fornito alcun supporto per queste impostazioni";
+settings.experimental.show_live_content = "Mostra contenuti dal vivo";
+settings.experimental.super_secret_settings = "Opzioni debug super segrete";
