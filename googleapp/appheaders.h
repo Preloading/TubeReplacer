@@ -1267,6 +1267,7 @@ typedef struct _TBXMLElement {
 - (void)cacheVideosFromEventPage:(id)fp8;
 - (void)cacheVideosFromVideoPage:(id)fp8;
 - (void)cacheChannel:(YTChannel*)channel;
+- (void)notifyPlaylistDidDelete:(id)contentURL;
 -(YTCache*)channelCache ;
 
 -(void)notifySubscriptionDidChange:(id)fp8 subscribed:(BOOL)fp12;

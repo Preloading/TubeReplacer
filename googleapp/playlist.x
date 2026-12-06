@@ -263,6 +263,37 @@
             responseBlock:responseBlock 
                errorBlock:errorBlock];
 }
+-(void)makeDeleteFromPlaylistRequestWithEditURL:(NSString*)setVideoId contentURL:(NSString*)playlistId authentication:(id)authentication responseBlock:(void(^)())responseBlock errorBlock:(id)errorBlock {
+    id actualRequest = [(YTGDataRequestFactory*)[self valueForKey:l(@"GDataRequestFactory")] requestWithURL:[NSURL URLWithString:@"https://m.youtube.com/youtubei/v1/browse/edit_playlist?prettyPrint=false"] 
+                        authentication:nil
+                                body:[TRRequestBuilder removeVideoFromPlaylistBodyWithSetVideoIds:@[setVideoId] 
+                                                            playlistId:playlistId
+                                                            client:[YoutubeClientType webMobileClient]]];
+
+        [self makePOSTRequest:actualRequest 
+                withParser:[self valueForKey:l(@"playlistParser")] 
+                responseBlock:^() {
+
+    // this system looks pretty broken with my modifications
+    // TODO: rewrite the eviction logic?   
+    // id refetchVideosRequest = [(YTGDataRequestFactory*)[self valueForKey:l(@"GDataRequestFactory")] requestForMyPlaylistVideosWithURL:playlistId authentication:authentication];
+    // [self evictElementsFromCache:[self valueForKey:l(@"videoPageCache")] forRequest:refetchVideosRequest];
+    //     v4 = objc_msgSend(
+    //             a1: *(id *)((char *)&block->superSelf->deviceAuthorizer_ + 1),
+    //             a2: "requestForMyPlaylistsWithAuth:",
+    //             block->authentication);
+    //     -[YTGDataService evictElementsFromCache:forRequest:](
+    //         a1: block->superSelf,
+    //         a2: ,
+    //         *(YTCache **)((char *)&block->superSelf->subscriptionPageCache_ + 1),
+    //         v4);
+        
+        
+                    [self notifyPlaylistDidDelete:playlistId];
+                    responseBlock();
+                } 
+                errorBlock:errorBlock];
+}
 %end
 
 #pragma mark - Playlist Parsing

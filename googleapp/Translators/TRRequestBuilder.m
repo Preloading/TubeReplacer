@@ -372,6 +372,29 @@
 
 #pragma mark - Playlist Management
 
++ (NSData *)removeVideoFromPlaylistBodyWithSetVideoIds:(NSArray *)setVideoIds playlistId:(NSString*)playlistId
+                         client:(YoutubeClientType *)client {
+    
+    NSMutableDictionary *body = [self baseBodyWithClient:client];
+    
+    if (setVideoIds && [setVideoIds count] != 0) {
+        // The target structure for like endpoint
+        NSMutableArray *actions = [[NSMutableArray alloc] init];
+        for (NSString *setVideoId in setVideoIds) {
+            [actions addObject:@{
+                @"setVideoId":setVideoId,
+                @"action":@"ACTION_REMOVE_VIDEO"
+            }];
+        }
+
+        [body setObject:actions forKey:@"actions"];
+        [body setObject:playlistId forKey:@"playlistId"];
+
+    }
+    
+    return [self serializeBody:body];
+}
+
 + (NSData *)addVideoToPlaylistBodyWithVideoIds:(NSArray *)videoIds playlistId:(NSString*)playlistId
                          client:(YoutubeClientType *)client {
     

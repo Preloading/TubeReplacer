@@ -473,7 +473,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:category ?: @"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoId
             videoPro:nil];
     } else if ([version() isEqualToString:@"1.2.1"]) {
         video = [[NSClassFromString(@"YTVideo") alloc] 
@@ -503,7 +503,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:category ?: @"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoId
             paidContent:NO
             videoPro:nil
             liveEventURL:nil
@@ -538,7 +538,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:category ?: @"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoId
             paidContent:NO
             videoPro:nil
             liveEventURL:nil
@@ -803,6 +803,12 @@
     }
     
     id videoState = [[NSClassFromString(@"YTVideoState") alloc] initWithCode:0 reason:@""];
+
+    // heavy quotes on being a URL, i just use this to smuggle certain data I need to do some actions, like playlist editing.
+    NSString *videoEditURL = videoId;
+    if (videoData[@"setVideoId"]) {
+        videoEditURL = videoData[@"setVideoId"];
+    }
     
     // Default allowed countries
     NSArray *defaultCountries = @[@"ar", @"au", @"bd", @"be", @"bg", @"br", @"ca", @"cl", @"co", @"cz", 
@@ -876,7 +882,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:@"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoEditURL
             videoPro:nil];
     } else if ([version() isEqualToString:@"1.2.1"]) {
         video = [[NSClassFromString(@"YTVideo") alloc] 
@@ -906,7 +912,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:@"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoEditURL
             paidContent:NO
             videoPro:nil
             liveEventURL:nil
@@ -940,7 +946,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:@"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoEditURL
             paidContent:NO
             videoPro:nil
             liveEventURL:nil
@@ -974,7 +980,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:@"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoEditURL
             paidContent:NO
             privateContent:NO // todo: should also be easy enough to implement
             videoPro:nil
@@ -1009,7 +1015,7 @@
             categoryLabel:@"Gaming"
             categoryTerm:@"Unknown"
             adultContent:NO
-            editURL:nil
+            editURL:videoEditURL
             paidContent:NO
             privateContent:NO // todo: should also be easy enough to implement
             videoPro:nil
