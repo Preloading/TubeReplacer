@@ -678,7 +678,7 @@
 			<array>
 				<string>web</string>
 				<string>mweb</string>
-				<!-- <string>visionos</string> -->
+				<string>visionos</string>
 				<string>android</string>
 				<!-- <string>androidvr</string> -->
 				<string>tuberepair</string>
@@ -688,7 +688,7 @@
 			<array>
 				<string>settings.video.stream.web</string>
 				<string>settings.video.stream.mweb</string>
-				<!-- <string>settings.video.stream.visionos</string> -->
+				<string>settings.video.stream.visionos</string>
 				<string>settings.video.stream.android</string>
 				<!-- <string>settings.video.stream.androidvr</string> -->
 				<string>settings.video.stream.tuberepair</string>

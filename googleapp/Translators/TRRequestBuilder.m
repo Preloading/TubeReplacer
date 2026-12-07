@@ -30,6 +30,18 @@
         [body setObject:[client makeContext] forKey:@"context"];
     }
     
+    if ([client.name isEqualToString:@"VISIONOS"]) {
+        NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory,
+                                                NSUserDomainMask,
+                                                YES);
+        NSString *visitorDataPath = [[paths firstObject] stringByAppendingPathComponent:@"clientvisitordata.plist"];
+
+        NSDictionary *clientVisitorData = [NSDictionary dictionaryWithContentsOfFile:visitorDataPath];
+        if (clientVisitorData[client.name]) {
+            body[@"context"][@"client"][@"visitorData"] = clientVisitorData[client.name];
+        }
+    }
+    
     return body;
 }
 
@@ -181,7 +193,7 @@
     
     NSData *out = [enc dataRepresentation];
     [enc release];
-    NSLog(@"param -> %@", [self urlEncodeBase64:out]);
+    // NSLog(@"param -> %@", [self urlEncodeBase64:out]);
 
     // Filter params: EgIQAg%3D%3D = channels, EgIQAQ%3D%3D = videos
     // NSString *filterParams = channelOnly ? @"EgIQAg%3D%3D" : @"EgIQAQ%3D%3D";

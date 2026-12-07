@@ -71,7 +71,7 @@
         return nil;
     }
     
-    if (json[@"videoDetails"]) {
+    if (json[@"videoDetails"] || json[@"playabilityStatus"]) {
         return [self translatePlayerResponse:json error:error];
     }
     
@@ -81,6 +81,23 @@
 #pragma mark - Player Response (Full Video Details)
 
 - (id)translatePlayerResponse:(NSDictionary *)json error:(NSError **)error {
+    // NSLog(@"json -> %@", json);
+    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
+    // hack to save the visitor id for certain clients (VisionOS) that require it
+    if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"visionos"] && json[@"responseContext"][@"visitorData"]) {
+        NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory,
+                                                NSUserDomainMask,
+                                                YES);
+        NSString *visitorDataPath = [[paths firstObject] stringByAppendingPathComponent:@"clientvisitordata.plist"];
+
+        NSMutableDictionary *clientVisitorData = [NSMutableDictionary dictionaryWithContentsOfFile:visitorDataPath];
+        if (clientVisitorData == nil) {
+            clientVisitorData = [NSMutableDictionary dictionary];
+        }
+        clientVisitorData[@"VISIONOS"] = json[@"responseContext"][@"visitorData"];
+        [clientVisitorData writeToFile:visitorDataPath atomically:TRUE];
+    }
+
     NSString *videoId = [TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.videoId"];
     
     if (!videoId) {
@@ -95,8 +112,6 @@
     NSDictionary *thumbnails = [TRJSONUtils thumbnailsFromArray:thumbArray];
     
     NSMutableArray *ytStreams = [NSMutableArray array];
-    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
-
 
     // formats
     // 1 = 360p (fallback)
@@ -1094,82 +1109,51 @@
         
 
         long likes = [video likesCount];
-
+        // NSLog(@"nextData -> %@", nextData);
         if (nextData[@"next"]) {
-            // Navigate to the like button data in /next response
-            NSDictionary *resultContents = nextData[@"next"][@"contents"][@"singleColumnWatchNextResults"][@"results"][@"results"][@"contents"];
-            
-            // like & upload date
-            if ([resultContents isKindOfClass:[NSArray class]]) {
-
-                for (NSDictionary *item in resultContents) {
-                    NSDictionary *metaContents = item[@"slimVideoMetadataSectionRenderer"][@"contents"];    
-                    if (![metaContents isKindOfClass:[NSArray class]]) continue;
-                    for (NSDictionary *metaItem in metaContents) {
-                        NSDictionary *actionBar = metaItem[@"slimVideoActionBarRenderer"];
-                        if (!actionBar) continue;
-                        
-                        NSArray *buttons = actionBar[@"buttons"];
-                        if (![buttons isKindOfClass:[NSArray class]]) continue;
-                        
-                        for (NSDictionary *buttonItem in buttons) {
-                            NSDictionary *smbr = [buttonItem objectForKey:@"slimMetadataButtonRenderer"];
-                            if (!smbr) continue;
-                            
-                            NSDictionary *sldbvm = [(NSDictionary*)[smbr objectForKey:@"button"] objectForKey:@"segmentedLikeDislikeButtonViewModel"];
-                            if (!sldbvm) continue;
-                            
-                            // Extract like status
-                            NSDictionary *likeButtonVM = [sldbvm objectForKey:@"likeButtonViewModel"];
-                            NSString *status = likeButtonVM[@"likeStatusEntity"][@"likeStatus"];
-                            
-                            // todo dislikes
-                            if (status) {
-                                objc_setAssociatedObject(video, "TRLikeStatus", status, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                            }
-
-                            for (NSDictionary *engagementPanel in nextData[@"next"][@"engagementPanels"]) {
-                                NSString *dateString = engagementPanel[@"engagementPanelSectionListRenderer"][@"content"][@"structuredDescriptionContentRenderer"][@"items"][0][@"videoDescriptionHeaderRenderer"][@"publishDate"][@"runs"][0][@"text"];
-                                if (dateString != nil) {
-                                    if ([dateString hasSuffix:@" ago"]) {
-                                        NSDate *date = [TRJSONUtils dateFromTimeAgo:dateString];
-                                        [video setValue:date forKey:l(@"uploadedDate")];
-                                        [video setValue:date forKey:l(@"publishedDate")];
-                                    } else {
-                                        NSDate *date = [TRJSONUtils dateFromShortDate:dateString];
-                                        [video setValue:date forKey:l(@"uploadedDate")];
-                                        [video setValue:date forKey:l(@"publishedDate")];
-                                    }
-                                }
-                            }
-
-                            // Extract like count
-                            NSString *accessibilityText = likeButtonVM[@"likeButtonViewModel"][@"toggleButtonViewModel"][@"toggleButtonViewModel"][@"defaultButtonViewModel"][@"buttonViewModel"][@"accessibilityText"];
-
-                            if (accessibilityText) { 
-                                NSArray *accessibilityTextContent = [accessibilityText componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-                                likes = [TRJSONUtils numberFromText:accessibilityTextContent[5]];
-                                if (likes > 0) {
-                                    [video setValue:[NSNumber numberWithLong:likes] forKey:l(@"likesCount")];
-                                }
-                                break;
-                            }
-                        }
-                        
-                        
-                    }
-                }
-            }
-
-            // comment count
-            // this number *could* be more accurate, normal web serves it with the full count.
+            // engagementPanels[4].engagementPanelSectionListRenderer.content.structuredDescriptionContentRenderer.items[4].itemSectionRenderer.contents[0].linearLayoutViewModel.items[1].listViewModel.listItems[2].listItemViewModel.trailingAccessoriesList.trailingAccessories[0].listItemLikeCountViewModel.valueIfIndifferent
+            NSLog(@"has next data!");
             NSArray *engagementPanels = nextData[@"next"][@"engagementPanels"];
             if ([engagementPanels isKindOfClass:[NSArray class]]) {
                 for (NSDictionary *panel in engagementPanels) {
-                    if (![panel[@"engagementPanelSectionListRenderer"][@"panelIdentifier"] isEqualToString:@"engagement-panel-comments-section"]) continue;
-                    NSString *commentCount = panel[@"engagementPanelSectionListRenderer"][@"header"][@"engagementPanelTitleHeaderRenderer"][@"contextualInfo"][@"runs"][0][@"text"];
-                    if (commentCount) {
-                        [video setValue:[NSNumber numberWithLong:[TRJSONUtils numberFromText:commentCount]] forKey:l(@"commentsCountHint")];
+                    // comments
+                    if ([panel[@"engagementPanelSectionListRenderer"][@"panelIdentifier"] isEqualToString:@"engagement-panel-comments-section"]) {
+                        NSString *commentCount = panel[@"engagementPanelSectionListRenderer"][@"header"][@"engagementPanelTitleHeaderRenderer"][@"contextualInfo"][@"runs"][0][@"text"];
+                        if (commentCount) {
+                            [video setValue:[NSNumber numberWithLong:[TRJSONUtils numberFromText:commentCount]] forKey:l(@"commentsCountHint")];
+                        }
+                    } 
+                    // publish date
+                    else if ([panel[@"engagementPanelSectionListRenderer"][@"panelIdentifier"] isEqualToString:@"video-description-ep-identifier"]) {
+                        NSString *dateString = panel[@"engagementPanelSectionListRenderer"][@"content"][@"structuredDescriptionContentRenderer"][@"items"][0][@"videoDescriptionHeaderRenderer"][@"publishDate"][@"runs"][0][@"text"];
+                        NSLog(@"date -> %@", dateString);
+
+                        // TODO: we should probably query the "ago" one too, and if its in the hours or minutes or seconds, use that instead of the raw date
+                        if (dateString != nil) {
+                            if ([dateString hasSuffix:@" ago"]) {
+                                NSDate *date = [TRJSONUtils dateFromTimeAgo:dateString];
+                                [video setValue:date forKey:l(@"uploadedDate")];
+                                [video setValue:date forKey:l(@"publishedDate")];
+                            } else {
+                                NSDate *date = [TRJSONUtils dateFromShortDate:dateString];
+                                [video setValue:date forKey:l(@"uploadedDate")];
+                                [video setValue:date forKey:l(@"publishedDate")];
+                            }
+                        }
+                        
+                        for (NSDictionary *descriptionSection in panel[@"engagementPanelSectionListRenderer"][@"content"][@"structuredDescriptionContentRenderer"][@"items"]) {
+                            if (descriptionSection[@"itemSectionRenderer"]) {
+                                NSString *likesValue = descriptionSection[@"itemSectionRenderer"][@"contents"][0][@"linearLayoutViewModel"][@"items"][1][@"listViewModel"][@"listItems"][2][@"listItemViewModel"][@"trailingAccessoriesList"][@"trailingAccessories"][0][@"listItemLikeCountViewModel"][@"valueIfIndifferent"];
+                                
+                                if (likesValue) { 
+                                    likes = [TRJSONUtils numberFromText:likesValue];
+                                    if (likes > 0) {
+                                        [video setValue:[NSNumber numberWithLong:likes] forKey:l(@"likesCount")];
+                                    }
+                                    break;
+                                }
+                            }
+                        }
                     }
                 }
             }
