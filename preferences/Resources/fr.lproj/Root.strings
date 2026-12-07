@@ -67,7 +67,7 @@ settings.video.allow_dubbed_audio = "Utiliser l'audio doublé";
 
 settings.misc.header = "Misc Settings";
 settings.misc.allow_returnyoutubedislikes = "Utiliser RYTDL";
-settings.misc.allow_video_stats = "Activer les statistiques vidéo; 
+settings.misc.allow_video_stats = "Activer les statistiques vidéo"; 
 
 settings.experimental.header = "Paramètres experimentales";
 settings.experimental.disclaimer = "Aucun support ne sera fourni pour ces paramètres";
