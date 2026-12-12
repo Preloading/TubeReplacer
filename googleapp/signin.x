@@ -1140,16 +1140,16 @@ done:
 %end
 
 %ctor {
-  NSString *userAgent = [NSString stringWithFormat:@"%@/%@ (%@; U; CPU %@ %@ like Mac OS X; %@)",
-    [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIdentifier"],
-    [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleVersion"],
-    [[UIDevice currentDevice] model],
-    [[UIDevice currentDevice] systemName],
-    [[[UIDevice currentDevice] systemVersion] stringByReplacingOccurrencesOfString:@"." withString:@"_"],
-    [[NSLocale currentLocale] localeIdentifier]];
-  NSDictionary *dictionary = @{@"UserAgent": userAgent};
-  [[NSUserDefaults standardUserDefaults] registerDefaults:dictionary];
-  [[NSUserDefaults standardUserDefaults] synchronize];
+  // NSString *userAgent = [NSString stringWithFormat:@"%@/%@ (%@; U; CPU %@ %@ like Mac OS X; %@)",
+  //   [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIdentifier"],
+  //   [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleVersion"],
+  //   [[UIDevice currentDevice] model],
+  //   [[UIDevice currentDevice] systemName],
+  //   [[[UIDevice currentDevice] systemVersion] stringByReplacingOccurrencesOfString:@"." withString:@"_"],
+  //   [[NSLocale currentLocale] localeIdentifier]];
+  // NSDictionary *dictionary = @{@"UserAgent": userAgent};
+  // [[NSUserDefaults standardUserDefaults] registerDefaults:dictionary];
+  // [[NSUserDefaults standardUserDefaults] synchronize];
 
 }
 

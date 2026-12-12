@@ -81,9 +81,26 @@
 #pragma mark - Player Response (Full Video Details)
 
 - (id)translatePlayerResponse:(NSDictionary *)json error:(NSError **)error {
+    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
+    // hack to save the visitor id for certain clients (VisionOS) that require it
+    if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"visionos"] && json[@"responseContext"][@"visitorData"]) {
+        NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory,
+                                                NSUserDomainMask,
+                                                YES);
+        NSString *visitorDataPath = [[paths firstObject] stringByAppendingPathComponent:@"clientvisitordata.plist"];
+
+        NSMutableDictionary *clientVisitorData = [NSMutableDictionary dictionaryWithContentsOfFile:visitorDataPath];
+        if (clientVisitorData == nil) {
+            clientVisitorData = [NSMutableDictionary dictionary];
+        }
+        clientVisitorData[@"VISIONOS"] = json[@"responseContext"][@"visitorData"];
+        [clientVisitorData writeToFile:visitorDataPath atomically:TRUE];
+    }
+
     NSString *videoId = [TRJSONUtils stringFromJSON:json keyPath:@"videoDetails.videoId"];
     
     if (!videoId) {
+        NSLog(@"json -> %@", json);
         if (error) {
             *error = [NSError errorWithDomain:@"TRVideoTranslator" code:2 
                                      userInfo:@{NSLocalizedDescriptionKey: @"Missing videoId"}];
@@ -95,8 +112,6 @@
     NSDictionary *thumbnails = [TRJSONUtils thumbnailsFromArray:thumbArray];
     
     NSMutableArray *ytStreams = [NSMutableArray array];
-    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
-
 
     // formats
     // 1 = 360p (fallback)
