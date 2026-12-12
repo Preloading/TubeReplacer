@@ -333,17 +333,7 @@
 -(StreamerContext*)createStreamerContext {
     StreamerContext *context = [[StreamerContext alloc] init];
 
-    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
-    YoutubeClientType *clientType = [YoutubeClientType webClient];
-    if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"]) {
-        clientType = [YoutubeClientType webMobileClient];
-    } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"visionos"]) {
-        clientType = [YoutubeClientType visionOSClient];
-    } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"android"]) {
-        clientType = [YoutubeClientType androidClient];
-    } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"androidvr"]) {
-        clientType = [YoutubeClientType androidVrClient];
-    }
+    YoutubeClientType *clientType = [YoutubeClientType getSelectedClient];
 
     StreamerContext_ClientInfo *clientInfo = [[StreamerContext_ClientInfo alloc] init];
 
@@ -351,6 +341,8 @@
     clientInfo.clientVersion = clientType.version;
     clientInfo.osName = clientType.osName;
     clientInfo.osVersion = clientType.osVersion;
+    clientInfo.deviceMake = clientType.deviceMake;
+    clientInfo.deviceModel = clientType.deviceModel;
 
     // clientInfo.acceptLanguage = [[NSLocale preferredLanguages] firstObject];
     // clientInfo.acceptRegion = [[NSLocale currentLocale] objectForKey:NSLocaleCountryCode];

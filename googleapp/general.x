@@ -1,6 +1,7 @@
 #include "appheaders.h"
 #include "general.h"
 #include "common/preferences.h"
+#include "common/YoutubeClientType.h"
 #import "sys/utsname.h"
 #import <objc/runtime.h>
 #import "common/challengesolver/TRChallengeSolverPolyfillProtocol.h"
@@ -214,16 +215,17 @@ static void compat_check() {
 
     // generate visitor data on start for visionos to avoid oobe giving a playback error
     // also a pretty big hack
-    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
-    if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"visionos"]) {
+    YoutubeClientType *selectedClient = [YoutubeClientType getSelectedClient];
+
+    if (selectedClient.requiresVisitorData) {
         NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory,
                                                 NSUserDomainMask,
                                                 YES);
         NSString *visitorDataPath = [[paths firstObject] stringByAppendingPathComponent:@"clientvisitordata.plist"];
 
         NSMutableDictionary *clientVisitorData = [NSMutableDictionary dictionaryWithContentsOfFile:visitorDataPath];
-        if (clientVisitorData[@"VISIONOS"] == nil) {
-            [self makeVideoRequestWithVideoID:@"" responseBlock:nil errorBlock:nil];
+        if (clientVisitorData[selectedClient.nameProto] == nil) {
+            [self makeVideoRequestWithVideoID:@"" responseBlock:^(id response){} errorBlock:^(id error){}];
         }
     }
     return orig;

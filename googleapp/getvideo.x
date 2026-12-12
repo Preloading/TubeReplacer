@@ -34,28 +34,15 @@
     if (cachedVideo) {
         [self performResponseBlock:responseBlock response:cachedVideo];
     } else {
-        NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
         NSString *poToken = @"";
         TRPOTokenSolver *challengeSolver = [(YTDeviceAuthorizer*)[self valueForKey:l(@"deviceAuthorizer")] challengeSolver];
-        if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"]) {
+        YoutubeClientType *client = [YoutubeClientType getSelectedClient];
+        if (client.usesWebPOToken) {
             poToken = [challengeSolver mintPOTokenOrColdStart:videoId];
         }
 
         NSString *requestURL = @"https://www.youtube.com/youtubei/v1/player?prettyPrint=false";     
-//  @throw NSInternalInconsistencyException;
-        YoutubeClientType *client = [YoutubeClientType webClient];
-        if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"]) {
-            client = [YoutubeClientType webClient];
-        } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"]) {
-            client = [YoutubeClientType webMobileClient];
-        } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"visionos"]) {
-            client = [YoutubeClientType visionOSClient];
-            requestURL = @"https://www.youtube.com/youtubei/v1/player?prettyPrint=false&noauth=1";
-        } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"android"]) {
-            client = [YoutubeClientType androidClient];
-            requestURL = @"https://www.youtube.com/youtubei/v1/player?prettyPrint=false&noauth=1";
-        } else if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"androidvr"]) {
-            client = [YoutubeClientType androidVrClient];
+        if (!client.allowsCookieAuth) {
             requestURL = @"https://www.youtube.com/youtubei/v1/player?prettyPrint=false&noauth=1";
         }
 
@@ -80,6 +67,10 @@
                                 client:client]
                     ];
         }
+
+        // smuggling the UA
+        objc_setAssociatedObject(self, "_useragent", request, OBJC_ASSOCIATION_RETAIN);
+
         [self makePOSTRequest:request 
                     withParser:[self valueForKey:l(@"videoParser")] 
                     responseBlock:responseBlock
@@ -129,10 +120,10 @@
 -(NSDictionary *)fetchNextDataForVideoId:(NSString *)videoId {
     // Synchronous request to /next endpoint
     // Consider making this async for better UX BUT im lazy
-    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
     NSMutableDictionary *allData = [NSMutableDictionary dictionary];
+    YoutubeClientType *clientType = [YoutubeClientType getSelectedClient];
 
-    if (!([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"])) {
+    if (clientType.needsExtraPlayerMetadata) {
         NSURL *url = [NSURL URLWithString:@"https://www.youtube.com/youtubei/v1/next?prettyPrint=false"];
     
         NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -157,6 +148,7 @@
 
     
     // TODO: this should be running at the same time as the next request
+    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
     id rawUseRTYDL = preferences[@"UseRTYDL"];
     BOOL useRTYDL = rawUseRTYDL ? [rawUseRTYDL boolValue] : YES; // default YES when unset
 

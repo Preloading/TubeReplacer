@@ -9,13 +9,3 @@ bool PreferencesBoolValue(NSDictionary* preferences, NSString *key, bool default
     
     return [value boolValue];
 }
-
-NSString *PreferencesGetVideoStreamPreference(NSDictionary* preferences) {
-    id value = [preferences objectForKey:@"StreamType"]; 
-    
-    if (value == nil || value == [NSNull null]) {
-        return @"web";
-    }
-    
-    return value;
-}

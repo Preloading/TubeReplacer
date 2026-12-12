@@ -5,6 +5,7 @@
 // Handles both player responses and feed items
 
 #import "TRVideoTranslator.h"
+#include "common/YoutubeClientType.h"
 #include <Foundation/NSDictionary.h>
 #include <Foundation/NSObjCRuntime.h>
 #import "TRJSONUtils.h"
@@ -83,8 +84,10 @@
 - (id)translatePlayerResponse:(NSDictionary *)json error:(NSError **)error {
     // NSLog(@"json -> %@", json);
     NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
+    YoutubeClientType *client = [YoutubeClientType getSelectedClient];
+
     // hack to save the visitor id for certain clients (VisionOS) that require it
-    if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"visionos"] && json[@"responseContext"][@"visitorData"]) {
+    if (client.requiresVisitorData && json[@"responseContext"][@"visitorData"]) {
         NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory,
                                                 NSUserDomainMask,
                                                 YES);
@@ -94,7 +97,7 @@
         if (clientVisitorData == nil) {
             clientVisitorData = [NSMutableDictionary dictionary];
         }
-        clientVisitorData[@"VISIONOS"] = json[@"responseContext"][@"visitorData"];
+        clientVisitorData[client.nameProto] = json[@"responseContext"][@"visitorData"];
         [clientVisitorData writeToFile:visitorDataPath atomically:TRUE];
     }
 
@@ -119,10 +122,28 @@
     // 4 = HLS
     // 5 = SABR
 
-    if (!([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"custom"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"tuberepair"]) ) {
+    if (client.videoStreamOverride != nil) {
+        // ============== Custom/TubeRepair ====================
+        // they wanna use a custom url for playback, so we disable everything!
+        NSURL *url = [NSURL URLWithString:[client.videoStreamOverride stringByReplacingOccurrencesOfString:@"%v" withString:videoId]];
+
+        // we don't really have a way of knowing the video quality so
+        id stream = nil;
+        if ([version() isEqualToString:@"1.3.0"] || [version() isEqualToString:@"1.2.1"]) {
+            stream = [NSClassFromString(@"YTStream") streamWithURL:url format:2 encrypted:NO precached:NO];
+        } else if ([version() isEqualToString:@"2.0.0"]) {
+            stream = [NSClassFromString(@"YTStream") streamWithURL:url MIMEType:@"video/mp4" format:2];
+        } else {
+            stream = [NSClassFromString(@"YTStream") streamWithURL:url format:2 encrypted:NO];
+        }
+        if (stream) {
+            [ytStreams addObject:stream];
+        }
+    } else {
+        // ================ HLS ======================
         NSString *hlsStreamURL = [TRJSONUtils stringFromJSON:json keyPath:@"streamingData.hlsManifestUrl"];
-        if (hlsStreamURL && (preferences[@"AllowHLS"] == nil || [preferences[@"AllowHLS"] isEqual:@YES])) {
-            if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"] ) {
+        if (hlsStreamURL && PreferencesBoolValue(preferences, @"AllowHLS", YES)) {
+            if (client.requiresNSig) {
                 NSString *decipheredURL = [[TRPOTokenSolver sharedInstance] decipherUrl:hlsStreamURL signatureCipher:nil];
                 if (decipheredURL) {
                     hlsStreamURL = decipheredURL;
@@ -230,10 +251,11 @@
             // }
         }
 
+        // =============== SABR =====================
         NSString *sabrURL = [TRJSONUtils stringFromJSON:json keyPath:@"streamingData.serverAbrStreamingUrl"];
         NSString *ustreamConfig = [TRJSONUtils stringFromJSON:json keyPath:@"playerConfig.mediaCommonConfig.mediaUstreamerRequestConfig.videoPlaybackUstreamerConfig"];
 
-        if (sabrURL && ustreamConfig && PreferencesBoolValue(preferences, @"AllowSABR", YES) && ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"])) {
+        if (sabrURL && ustreamConfig && PreferencesBoolValue(preferences, @"AllowSABR", YES) && (client.sabrAllowed)) {
             // handle SABR
             NSMutableArray *adaptiveFormats = [[NSMutableArray alloc] init];
             for (NSDictionary *f in [TRJSONUtils arrayFromJSON:json keyPath:@"streamingData.adaptiveFormats"]) {
@@ -305,16 +327,17 @@
         }
         
             
-
+        // =============== Muxed/Legacy Formats ============
         NSArray *formats = [TRJSONUtils arrayFromJSON:json keyPath:@"streamingData.formats"];
         for (NSDictionary *format in formats) {
             // TODO: check if the URL even needs to be deciphered
+            // should maybe be fine? -Preloading
             NSString *urlString = format[@"url"];
             NSString *signatureCipher = format[@"signatureCipher"];
             if (urlString || signatureCipher) {
                 NSURL *url = nil;
 
-                if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"]) {
+                if (client.requiresNSig) {
                     NSString *decipheredURL = [[TRPOTokenSolver sharedInstance] decipherUrl:urlString signatureCipher:signatureCipher];
                     if (decipheredURL) {
                         url = [NSURL URLWithString:decipheredURL];
@@ -323,9 +346,7 @@
                     }
                 } else {
                     url = [NSURL URLWithString:urlString];
-                }
-                // todo: check if this is android before running this.
-                
+                }                
 
                 if (url) {
                     id stream = nil;
@@ -343,26 +364,6 @@
             }
         }
         
-    } else {
-        // they wanna use a custom url for playback, so we disable everything!
-        NSURL *url = nil;
-        if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"tuberepair"]) {
-            url = [NSURL URLWithString:[NSString stringWithFormat:@"https://tuberepair.uptimetrackers.com/getvideo/%@", videoId]];
-        } else {
-            url = [NSURL URLWithString:[preferences[@"CustomStreamURL"] stringByReplacingOccurrencesOfString:@"%v" withString:videoId]];
-        }
-        // we don't really have a way of knowing the video quality so
-        id stream = nil;
-        if ([version() isEqualToString:@"1.3.0"] || [version() isEqualToString:@"1.2.1"]) {
-            stream = [NSClassFromString(@"YTStream") streamWithURL:url format:2 encrypted:NO precached:NO];
-        } else if ([version() isEqualToString:@"2.0.0"]) {
-            stream = [NSClassFromString(@"YTStream") streamWithURL:url MIMEType:@"video/mp4" format:2];
-        } else {
-            stream = [NSClassFromString(@"YTStream") streamWithURL:url format:2 encrypted:NO];
-        }
-        if (stream) {
-            [ytStreams addObject:stream];
-        }
     }
     
     

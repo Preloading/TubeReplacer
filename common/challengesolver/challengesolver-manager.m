@@ -1,5 +1,6 @@
 // this stuff has things for auth.
 #import "challengesolver.h"
+#import "common/YoutubeClientType.h"
 #import "challengesolver-webview.h"
 #import "challengesolver-nsig.h"
 #import "challengesolver-requests.h"
@@ -10,8 +11,8 @@
 
 -(void)setupPOTokenGenerationWithAuth:(id)authentication {
     self.isPOTokenEngineStarting = YES;
-    NSDictionary *preferences = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/dev.preloading.tubereplacer.preferences.plist"];
-    if ([PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"web"] || [PreferencesGetVideoStreamPreference(preferences) isEqualToString:@"mweb"]) {
+    YoutubeClientType *selectedClient = [YoutubeClientType getSelectedClient];
+    if (selectedClient.requiresNSig || selectedClient.usesWebPOToken) {
         [self initWebViewWithCallback:^{
             if (!self.isNSigReady)
                 [self setupNSig]; // this should be decently fast, and also threaded-ish that we shouldn't need to worry about how long this takes for the crucial webview to start

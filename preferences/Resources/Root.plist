@@ -665,7 +665,7 @@
 			<key>cell</key>
 			<string>PSLinkListCell</string>
 			<key>default</key>
-			<string>android</string>
+			<string>web</string>
 			<key>defaults</key>
 			<string>dev.preloading.tubereplacer.preferences</string>
 			<key>key</key>
@@ -679,8 +679,8 @@
 				<string>web</string>
 				<string>mweb</string>
 				<string>visionos</string>
-				<string>android</string>
-				<!-- <string>androidvr</string> -->
+				<string>tv_samsung</string>
+				<string>tv_simply</string>
 				<string>tuberepair</string>
 				<string>custom</string>
 			</array>
@@ -689,8 +689,8 @@
 				<string>settings.video.stream.web</string>
 				<string>settings.video.stream.mweb</string>
 				<string>settings.video.stream.visionos</string>
-				<string>settings.video.stream.android</string>
-				<!-- <string>settings.video.stream.androidvr</string> -->
+				<string>settings.video.stream.tvsamsung</string>
+				<string>settings.video.stream.tvsimply</string>
 				<string>settings.video.stream.tuberepair</string>
 				<string>settings.video.stream.custom</string>
 			</array>

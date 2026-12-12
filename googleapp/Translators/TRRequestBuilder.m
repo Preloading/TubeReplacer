@@ -30,15 +30,15 @@
         [body setObject:[client makeContext] forKey:@"context"];
     }
     
-    if ([client.name isEqualToString:@"VISIONOS"]) {
+    if (client.requiresVisitorData) {
         NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory,
                                                 NSUserDomainMask,
                                                 YES);
         NSString *visitorDataPath = [[paths firstObject] stringByAppendingPathComponent:@"clientvisitordata.plist"];
 
         NSDictionary *clientVisitorData = [NSDictionary dictionaryWithContentsOfFile:visitorDataPath];
-        if (clientVisitorData[client.name]) {
-            body[@"context"][@"client"][@"visitorData"] = clientVisitorData[client.name];
+        if (clientVisitorData[client.nameProto]) {
+            body[@"context"][@"client"][@"visitorData"] = clientVisitorData[client.nameProto];
         }
     }
     
