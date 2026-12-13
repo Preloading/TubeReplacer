@@ -183,7 +183,8 @@
     NSString *selectedClientPref = [preferences objectForKey:@"StreamType"]; 
     
     if (selectedClientPref == nil || [selectedClientPref isEqual:[NSNull null]]) {
-        selectedClientPref = @"web";
+        // THIS IS ONE OF THE PLACES WHERE THE DEFAULT CLIENT IS SET
+        selectedClientPref = @"visionos";
     }
 
     YoutubeClientType *clientType = [YoutubeClientType webClient];
