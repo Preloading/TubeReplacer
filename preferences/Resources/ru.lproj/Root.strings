@@ -40,6 +40,11 @@ settings.category.term.tech = "Техника";
 
 
 settings.feeds.header = "Категории";
+settings.feeds.feedpreset.label = "Feed Preset";
+settings.feeds.feedpreset.current = "Current";
+settings.feeds.feedpreset.2013archived = "2013";
+settings.feeds.feedpreset.custom = "Custom";
+settings.feeds.customfeeds = "Custom Feeds";
 settings.feeds.note = "Для плейлистов. Начните с VL, затем вставьте айди плейлиста из ссылки.";
 settings.feeds.browse_id = "Айди категории";
 settings.feeds.name = "Имя";
@@ -54,6 +59,12 @@ settings.video.stream = "Видео потоки";
 settings.video.stream.web = "HQ (web)";
 settings.video.stream.mweb = "HQ (mobile web)";
 settings.video.stream.visionos = "Adaptive (visionOS)";
+settings.video.stream.iosproducer = "Adaptive (iOS Producer)";
+settings.video.stream.android = "360p (Android)";
+settings.video.stream.androidvr = "360p (Android VR)";
+settings.video.stream.tvsamsung = "360p (Samsung TV)";
+settings.video.stream.tvsimply = "360p (Simple TV)";
+settings.video.stream.tvdowngraded = "360p (TV Downgraded)";
 settings.video.stream.android = "360p (Android)";
 settings.video.stream.androidvr = "360p (Android VR)";
 settings.video.stream.tuberepair = "Сервер tuberepair kevinf100";

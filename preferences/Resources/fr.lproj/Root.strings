@@ -38,6 +38,11 @@ settings.category.term.tech = "Tech";
 
 
 settings.feeds.header = "Flux";
+settings.feeds.feedpreset.label = "Préréglage du flux";
+settings.feeds.feedpreset.current = "Actuel";
+settings.feeds.feedpreset.2013archived = "2013";
+settings.feeds.feedpreset.custom = "Custom";
+settings.feeds.customfeeds = "Flux Custom";
 settings.feeds.note = "Pour les playlists, commencez par VL, puis indiquez l'ID de la playlist figurant dans l'URL";
 settings.feeds.browse_id = "Navigation ID";
 settings.feeds.name = "Nom";
@@ -54,6 +59,10 @@ settings.video.stream.mweb = "HQ (web mobile)";
 settings.video.stream.visionos = "Adaptive (visionOS)";
 settings.video.stream.android = "360p (Android)";
 settings.video.stream.androidvr = "360p (Android VR)";
+settings.video.stream.iosproducer = "Adaptif (iOS Producteur)";
+settings.video.stream.tvsamsung = "360p (Samsung TV)";
+settings.video.stream.tvsimply = "360p (Simple TV)";
+settings.video.stream.tvdowngraded = "360p (TV Déclassé)";
 settings.video.stream.tuberepair = "kevinf100 tuberepair server";
 settings.video.stream.custom = "URL Custom";
 settings.video.stream.custom_url_label = "Custom Stream URL";

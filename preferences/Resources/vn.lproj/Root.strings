@@ -38,7 +38,12 @@ settings.category.term.tech = "Tech";
 
 
 settings.feeds.header = "Feeds";
-settings.feeds.note = "For playlists, start with VL, then put the playlist ID from the URL";
+settings.feeds.feedpreset.label = "Feed đc cài sẵn";
+settings.feeds.feedpreset.current = "Hiện tại";
+settings.feeds.feedpreset.2013archived = "2013";
+settings.feeds.feedpreset.custom = "Tùy chỉnh";
+settings.feeds.customfeeds = "Feed tùy chỉnh";
+settings.feeds.note = "Đối với danh sách phát, bắt đầu với VL và sau đó đưa playlist ID vào URL link"; 
 settings.feeds.browse_id = "Browse ID";
 settings.feeds.name = "Name";
 settings.feeds.hides_when_blank = "(ẩn khi trống)";
@@ -52,6 +57,10 @@ settings.video.stream = "Video Stream";
 settings.video.stream.web = "HQ (web)";
 settings.video.stream.mweb = "HQ (mobile web)";
 settings.video.stream.visionos = "Adaptive (visionOS)";
+settings.video.stream.iosproducer = "Adaptive (iOS Producer)";
+settings.video.stream.tvsamsung = "360p (Samsung TV)";
+settings.video.stream.tvsimply = "360p (Simple TV)";
+settings.video.stream.tvdowngraded = "360p (TV Downgraded)";
 settings.video.stream.android = "360p (Android)";
 settings.video.stream.androidvr = "360p (Android VR)";
 settings.video.stream.tuberepair = "kevinf100's tuberepair server";
