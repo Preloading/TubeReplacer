@@ -149,7 +149,7 @@
     client.usesWebPOToken = NO;
     client.sabrAllowed = NO;
     client.requiresVisitorData = YES;
-    client.allowsCookieAuth = NO;
+    client.allowsCookieAuth = YES;
     client.needsExtraPlayerMetadata = YES;
     return client;
 }
@@ -166,7 +166,7 @@
     client.needsExtraPlayerMetadata = YES;
     client.sabrAllowed = NO;
     client.requiresVisitorData = YES;
-    client.allowsCookieAuth = NO;
+    client.allowsCookieAuth = YES;
     return client;
 }
 

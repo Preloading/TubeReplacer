@@ -4,6 +4,9 @@
 #include "common/challengesolver/challengesolver.h"
 
 /// This is where we put headers that are used in more than one section/.x file
+@interface NSURLRequest (YouTube)
++(NSMutableURLRequest*)defaultMutableRequestWithURL:(NSURL*)url;
+@end
 
 @interface YTUserAuthenticator: NSObject
 + (id)standardGoogleAuthentication;
@@ -24,6 +27,7 @@
 - (void)saveRegistrationToStorage;
 - (void)performRequestQueueWithError:(id)fp8;
 + (id)decryptDeviceKey:(id)fp8 secret:(id)fp12;
+- (void)signURLRequest:(id)request completionBlock:(id)completionBlock;
 
 // new for tubereplacer
 -(TRPOTokenSolver*)challengeSolver;
@@ -134,7 +138,7 @@
 +(NSString*)localizedCount:(uint64_t)count;
 @end
 
-@interface YTGDataRequest
+@interface YTGDataRequest : NSObject
 
 + (void)setSafeSearchFilter:(int)fp8 toURLBuilder:(id)fp12;
 + (void)setCCFilter:(BOOL)fp8 toURLBuilder:(id)fp12;
@@ -1271,6 +1275,9 @@ typedef struct _TBXMLElement {
 -(YTCache*)channelCache ;
 
 -(void)notifySubscriptionDidChange:(id)fp8 subscribed:(BOOL)fp12;
+
+-(YTGDataRequest*)addDelegatedChannelIDToRequest:(YTGDataRequest*)request withAuth:(id)auth;
+-(NSError*)parseError:(NSError*)error;
 @end
 
 

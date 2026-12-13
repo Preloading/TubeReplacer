@@ -140,6 +140,136 @@
     [originalResponseBlock release];
 }
 
+// rewritten to allow the setting of the UA
+-(void)makeCustomRequest:(YTGDataRequest*)gdataRequest 
+                        method:(NSString*)httpMethod 
+                        parser:(id)parser 
+                        responseBlock:(id)responseBlock 
+                        errorBlock:(void(^)(NSError *error))errorBlock
+{
+    [gdataRequest retain];
+    [httpMethod retain];
+    [parser retain];
+    [responseBlock retain];
+    [errorBlock retain];
+    
+    GTMOAuth2Authentication *authentication = [gdataRequest authentication];
+
+    if (authentication == nil) {
+        // is "YTUserAuth", but that doesn't exist? This function decompiled SO poorly
+        authentication = [[self valueForKey:l(@"userAuth")] authentication];
+    }
+
+    YTGDataRequest *newGDataRequest;
+    if ([version() isEqualToString:@"1.0.0"] || [version() isEqualToString:@"1.0.1"] || [version() isEqualToString:@"1.1.0"]) {
+        newGDataRequest = gdataRequest;
+    } else {
+        newGDataRequest = [self addDelegatedChannelIDToRequest:gdataRequest withAuth:authentication];
+    }
+    // [gdataRequest release];
+
+    NSURL *url = [newGDataRequest URL];
+    NSMutableURLRequest *request = [NSURLRequest defaultMutableRequestWithURL:url];
+    // [url release];
+
+    // [request addValue:@"2.1" forHTTPHeaderField:@"GData-Version"];
+    [request setHTTPMethod:httpMethod];
+    // [httpMethod release];
+    [request setHTTPBody:[newGDataRequest body]];
+    [request addValue:@"application/json; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
+    // [request addValue:@"application/atom+xml; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
+
+    // Useragent smuggling
+    NSString *userAgent = objc_getAssociatedObject(gdataRequest, "_userAgent");
+    if (userAgent != nil) {
+        [request addValue:userAgent forHTTPHeaderField:@"OV-User-Agent"];
+        // [userAgent release];
+    }
+
+    [(YTDeviceAuthorizer*)[self valueForKey:l(@"deviceAuthorizer")] signURLRequest:request completionBlock:^(NSError *error) {
+        // w h a t
+        if (error != nil) {
+            errorBlock(nil);
+        } else {
+            [self performHTTPRequest:request withAuthorizer:authentication parser:parser responseBlock:responseBlock errorBlock:^(NSError *error){
+                // 1.3.0, sub_2BCCC, this confuses me
+                if ([version() isEqualToString:@"1.0.0"] || 
+                    [version() isEqualToString:@"1.0.1"] || 
+                    [version() isEqualToString:@"1.1.0"] ||
+                    [version() isEqualToString:@"1.2.1"] || 
+                    [version() isEqualToString:@"1.3.0"] || 
+                    [version() isEqualToString:@"1.4.0"]
+                ) {
+                    errorBlock([self parseError:error]);
+                } else {
+                    errorBlock(error);
+                }
+            }];
+        }
+    }];
+
+    [parser release];
+    [responseBlock release];
+    [errorBlock release];
+    
+}
+
+// are you starting to get the feeling 1.0.1 was rushed and they did a massive cleanup from 1.1.0
+-(void)makeWriteRequest:(YTGDataRequest*)gdataRequest 
+                        method:(NSString*)httpMethod 
+                        parser:(id)parser 
+                        responseBlock:(id)responseBlock 
+                        errorBlock:(void(^)(NSError *error))errorBlock
+{
+    [gdataRequest retain];
+    [httpMethod retain];
+    [parser retain];
+    [responseBlock retain];
+    [errorBlock retain];
+    
+    GTMOAuth2Authentication *authentication = [gdataRequest authentication];
+
+    if (authentication == nil) {
+        // is "YTUserAuth", but that doesn't exist? This function decompiled SO poorly
+        authentication = [[self valueForKey:@"userAuthenticator_"] authentication];
+    }
+
+    YTGDataRequest *newGDataRequest = gdataRequest;
+    // [gdataRequest release];
+
+    NSURL *url = [newGDataRequest URL];
+    NSMutableURLRequest *request = [NSURLRequest defaultMutableRequestWithURL:url];
+    // [url release];
+
+    // [request addValue:@"2.1" forHTTPHeaderField:@"GData-Version"];
+    [request setHTTPMethod:httpMethod];
+    // [httpMethod release];
+    [request setHTTPBody:[newGDataRequest body]];
+    [request addValue:@"application/json; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
+    // [request addValue:@"application/atom+xml; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
+
+    // Useragent smuggling
+    NSString *userAgent = objc_getAssociatedObject(gdataRequest, "_userAgent");
+    if (userAgent != nil) {
+        [request addValue:userAgent forHTTPHeaderField:@"OV-User-Agent"];
+        // [userAgent release];
+    }
+
+    [(YTDeviceAuthorizer*)[self valueForKey:l(@"deviceAuthorizer")] signURLRequest:request completionBlock:^(NSError *error) {
+        // w h a t
+        if (error != nil) {
+            errorBlock(nil);
+        } else {
+            [self performHTTPRequest:request withAuthorizer:authentication parser:parser responseBlock:responseBlock errorBlock:errorBlock];
+        }
+    }];
+
+    [parser release];
+    [responseBlock release];
+    [errorBlock release];
+    
+}
+
 %end
 
 @interface PendingRequestKey

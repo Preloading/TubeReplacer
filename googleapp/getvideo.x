@@ -69,7 +69,9 @@
         }
 
         // smuggling the UA
-        objc_setAssociatedObject(self, "_useragent", request, OBJC_ASSOCIATION_RETAIN);
+        if (client.useragent) {
+            objc_setAssociatedObject(request, "_userAgent", client.useragent, OBJC_ASSOCIATION_RETAIN);
+        }
 
         [self makePOSTRequest:request 
                     withParser:[self valueForKey:l(@"videoParser")] 

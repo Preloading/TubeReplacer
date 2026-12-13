@@ -1107,8 +1107,6 @@
     if (!video || !nextData) return;
     
     @try {
-        
-
         long likes = [video likesCount];
         // NSLog(@"nextData -> %@", nextData);
         if (nextData[@"next"]) {
@@ -1153,12 +1151,26 @@
                                     }
                                     break;
                                 }
+                            } else if (descriptionSection[@"expandableVideoDescriptionBodyRenderer"]) {
+                                if ([video videoDescription] == nil) {
+                                    // this value is rather iffy. YT does some special formatting to this, which may be worth eventually undoing. but im lazy rn
+                                    [video setValue:descriptionSection[@"expandableVideoDescriptionBodyRenderer"][@"attributedDescriptionBodyText"][@"content"] forKey:l(@"videoDescription")];
+                                }
                             }
                         }
                     }
                 }
             }
+
+            if ([video title] == nil) {
+                [video setValue:[TRJSONUtils stringFromJSON:nextData[@"next"] keyPath:@"playerOverlays.playerOverlayRenderer.videoDetails.playerOverlayVideoDetailsRenderer.title.runs[0].text"] forKey:l(@"title")];
+            }
+            if ([video viewCount] == 0) {
+                long viewCount = [TRJSONUtils numberFromText:[TRJSONUtils stringFromJSON:nextData[@"next"] keyPath:@"playerOverlays.playerOverlayRenderer.videoDetails.playerOverlayVideoDetailsRenderer.subtitle.runs[2].text"]];
+                [video setValue:[NSNumber numberWithLong:viewCount] forKey:l(@"viewCount")];
+            }
         }
+
         
         double dislikeRatio = 0;
         if (nextData[@"dislikes"]) {
