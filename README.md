@@ -20,6 +20,24 @@ Should work on iOS 5-iOS 10. Built originally with youtube versions 1.0.1, with 
 - Add Channel button. This is a list of channels, and I have no idea what to put there.
 - Viewing whether or not you actually liked a video. I don't know if this was in this version or not.
 
+## Playback troubleshooting
+
+If a public video shows **No stream** when using the Web
+stream type, check that **Enable SABR** is enabled in the
+TubeReplacer settings.
+
+Some YouTube player responses provide SABR streams without
+progressive formats or HLS manifests. Disabling SABR in
+this situation may prevent playback.
+
+Successful signed-out playback was confirmed on an iPad 1
+running iOS 5.1.1 with YouTube 1.3.0 and a locally rebuilt
+TubeReplacer 2.1.0.
+
+See [issue #93](https://github.com/Preloading/TubeReplacer/issues/93)
+for the device details, playback findings and ARMv7 build
+compatibility investigation.
+
 ## Contact/Support
 There are a few ways you can contact me
 - Email, you can just straight up email me. My email is `me@preloading.dev`. The fun part about this method is it still works on iOS 6! And 5. And 4. And 3. And 2. And 1 (probably). I promise I don't bite :)

@@ -51,7 +51,7 @@ settings.feeds.hides_when_blank = "(hides when blank)";
 settings.feeds.reset_categories = "Reset Category Settings";
 
 settings.video.header = "Video";
-settings.video.settings_notes = "HQ streams all have SABR support.\nOnly web & mobile web are capable of playing private videos.\nFor custom fetching, %v gets replaced with the video id.\nTo use a custom TubeRepair server: https://tuberepair.server.lol/getvideo/%v\nBackground Playback is only for 1.2.1-2.0.0 for now.";
+settings.video.settings_notes = "HQ streams support SABR. Disabling SABR may cause No stream errors on SABR-only videos.\nOnly web & mobile web are capable of playing private videos.\nFor custom fetching, %v gets replaced with the video id.\nTo use a custom TubeRepair server: https://tuberepair.server.lol/getvideo/%v\nBackground Playback is only for 1.2.1-2.0.0 for now.";
 settings.video.stream = "Video Stream";
 
 settings.video.stream.web = "HQ (web)";

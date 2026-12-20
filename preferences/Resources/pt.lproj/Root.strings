@@ -51,7 +51,7 @@ settings.feeds.hides_when_blank = "(oculta quando vazio)";
 settings.feeds.reset_categories = "Redefinir configurações da categoria";
 
 settings.video.header = "Vídeo";
-settings.video.settings_notes = "Todos os streams em alta qualidade (HQ) possuem suporte ao SABR.\nApenas as versões para web e web móvel permitem a reprodução de vídeos privados.\nPara a busca personalizada, o marcador %v é substituído pelo ID do vídeo.\nPara utilizar um servidor TubeRepair personalizado, use: https://tuberepair.server.lol/getvideo/%v.\nA reprodução em segundo plano está disponível, por enquanto, apenas nas versões 1.2.1 a 2.0.0.";
+settings.video.settings_notes = "As transmissões em alta qualidade (HQ) possuem suporte ao SABR. Desativar o SABR pode causar o erro Sem transmissão em vídeos disponibilizados exclusivamente nesse formato.\nApenas as versões para web e web móvel permitem a reprodução de vídeos privados.\nPara a busca personalizada, o marcador %v é substituído pelo ID do vídeo.\nPara utilizar um servidor TubeRepair personalizado, use: https://tuberepair.server.lol/getvideo/%v.\nA reprodução em segundo plano está disponível, por enquanto, apenas nas versões 1.2.1 a 2.0.0.";
 settings.video.stream = "Transmissão de vídeo";
 
 settings.video.stream.web = "HQ (web)";
