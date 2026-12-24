@@ -15,6 +15,7 @@
 #import "../../base64/NSData+Base64.h"
 #import "../general.h"
 #import "common/SABR/TRSabrStream.h"
+#import "common/hls/TRHLSHandler.h"
 #import "common/SABR/TRAdaptiveFormat.h"
 #import "common/challengesolver/challengesolver.h"
 #import "common/challengesolver/challengesolver-nsig.h"
@@ -143,112 +144,11 @@
         // ================ HLS ======================
         NSString *hlsStreamURL = [TRJSONUtils stringFromJSON:json keyPath:@"streamingData.hlsManifestUrl"];
         if (hlsStreamURL && PreferencesBoolValue(preferences, @"AllowHLS", YES)) {
-            if (client.requiresNSig) {
-                NSString *decipheredURL = [[TRPOTokenSolver sharedInstance] decipherUrl:hlsStreamURL signatureCipher:nil];
-                if (decipheredURL) {
-                    hlsStreamURL = decipheredURL;
-                }
+            TRHLSHandler *hlsHandler = [[TRHLSHandler alloc] initWithHLSUrl:hlsStreamURL];
+
+            if (hlsHandler) {
+                [ytStreams addObject:hlsHandler];
             }
-            
-            // this sux, it gives me fucking dubbed feeds, so i get to select the dubbed one out.
-            NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:hlsStreamURL]];
-            NSURLResponse *response = nil;
-            NSError *error = nil;
-
-            // This call blocks the thread
-            NSData *data = [NSURLConnection sendSynchronousRequest:request
-                                                returningResponse:&response
-                                                            error:&error];
-
-            if (data != nil && error == nil) {
-                // Handle success
-                // data:application/vnd.apple.mpegurl;base64,
-                NSString *result = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-
-                // Parse the M3U8 to remove bad audio :)
-                NSCharacterSet *separator = [NSCharacterSet newlineCharacterSet];
-                NSArray *elements = [result componentsSeparatedByCharactersInSet:separator];
-                NSMutableArray *newPlaylist = [NSMutableArray array];
-
-                // language stuff
-                NSString *language = nil;
-                if ([version() isEqualToString:@"1.0.0"] || [version() isEqualToString:@"1.0.1"]) {
-                    language = [NSClassFromString(@"YTUtils") userLanguageCode];
-                } else {
-                    language = [NSClassFromString(@"YTDataUtils") userLanguageCode];
-                }
-                int idx = -1;
-                NSMutableArray *original_audio_ids = [NSMutableArray array];
-                bool has_removed_original = false;
-                for (NSString *element in elements) {
-                    idx++;
-                    if ([element hasPrefix:@"#EXT-X-MEDIA:"]) {
-                        if ([element rangeOfString:@" - dubbed-auto\""].location != NSNotFound) {
-                            continue; // its really bad
-                        }
-
-                        
-                        if ([element rangeOfString:@" - dubbed\""].location != NSNotFound) {
-                            if (!PreferencesBoolValue(preferences, @"UseDubbedAudio", true)) {
-                                continue;
-                            }
-                            if ([element rangeOfString:[NSString stringWithFormat:@"LANGUAGE=\"%@\"", language]].location != NSNotFound) {
-                                has_removed_original = true;
-                                for (NSNumber *original_id in original_audio_ids) {
-                                    // original_audio_ids are ordered in reverse
-                                    [newPlaylist removeObjectAtIndex:[original_id intValue]];
-                                }
-                            } else { 
-                                continue;
-                            }
-                        }
-                        
-
-                        if ([element rangeOfString:@" - original\""].location != NSNotFound) {
-                            if (has_removed_original) {
-                                continue;
-                            }
-                            [original_audio_ids insertObject:@(idx) atIndex:0]; 
-                        }
-                        [newPlaylist addObject:element];
-                        
-
-                        // NSLog(@"components -> %@", components);
-                    } else {
-                        [newPlaylist addObject:element];
-                    }
-                }
-                // NSLog(@"newPlaylist -> %@", newPlaylist);
-                // store the M3U8 in a file
-
-                NSString *mediaPath = [NSString stringWithFormat:@"%@%@.m3u8", NSTemporaryDirectory(), [TRVideoTranslator uuid]];
-                NSLog(@"HLS Stream is at %@", mediaPath);
-
-                [[[newPlaylist valueForKey:@"description"] componentsJoinedByString:@"\n"] writeToFile:mediaPath atomically:YES encoding:NSUTF8StringEncoding error:nil];
-                id stream = nil;
-                if ([version() isEqualToString:@"1.3.0"] || [version() isEqualToString:@"1.2.1"]) {
-                    stream = [NSClassFromString(@"YTStream") streamWithURL:[NSURL fileURLWithPath:mediaPath] format:4 encrypted:NO precached:NO]; // idk why lol
-                } else if ([version() isEqualToString:@"2.0.0"]) {
-                    stream = [NSClassFromString(@"YTStream") streamWithURL:[NSURL fileURLWithPath:mediaPath] MIMEType:@"hls" format:4];
-                } else {
-                    stream = [NSClassFromString(@"YTStream") streamWithURL:[NSURL fileURLWithPath:mediaPath] format:4 encrypted:NO];
-                }
-
-                if (stream) {
-                    [ytStreams addObject:stream];
-                }
-                // NSLog(@"stream -> %@", streamURL);
-                // NSLog(@"%@", result); 
-            } else {
-                // Handle error
-                NSLog(@"Error fetching HLS Playlist: %@", error.localizedDescription);
-            }
-
-
-            // id stream = [NSClassFromString(@"YTStream") streamWithURL:[NSURL URLWithString:hlsStreamURL] format:3 encrypted:NO];
-            // if (stream) {
-            //     [ytStreams addObject:stream];
-            // }
         }
 
         // =============== SABR =====================

@@ -11,6 +11,8 @@
 #include "appheaders.h"
 #include "general.h"
 #include "common/SABR/TRSabrStream.h"
+#include "common/hls/TRHLSHandler.h"
+
     #import <execinfo.h>
 #import <mach-o/dyld.h>
 
@@ -30,6 +32,14 @@
     YTStream *selectedStream = nil;
     
     for (YTStream *stream in streams) {
+        if ([stream format] == 4) {
+            // hls case
+            TRHLSHandler *hlsStream = (TRHLSHandler*)stream;
+            if ([hlsStream isStreamBad]) {
+                NSLog(@"HLS stream is bad! lets not use it...");
+                continue;
+            }
+        }
         if ([stream format] == 5) {
             // sabr case
             TRSabrStream *sabrStream = (TRSabrStream*)stream;
@@ -62,7 +72,7 @@
             }
         }
     } else {
-        // SABR
+        // SABR or HLS
         return selectedStream;
     }
 }
@@ -110,6 +120,16 @@
         }
 
         [sabrStream start];
+    } else if ([stream format] == 4) {
+        TRHLSHandler *hlsStream = (TRHLSHandler*)stream;
+        
+        __block YTPlayerController *blockSelf = self; // prevents a retain cycle
+
+        hlsStream.reloadPlayerFunction = ^{
+            [blockSelf reloadPlayerStream];
+        };
+
+        [hlsStream start];
     }
     
     return %orig;
@@ -118,7 +138,7 @@
 
 -(MLRemoteStream*)remoteStreamFromYTStream:(YTStream*)stream withURL:(NSURL*)url {
     // NSLog(@"remoteStreamFromYTStream");
-    if ([stream format] == 5) {
+    if ([stream format] == 5 || [stream format] == 4) {
         return (MLRemoteStream*)stream;
     }
     return %orig;
@@ -130,6 +150,7 @@
 }
 
 // TODO: for some reason this goes back 3 seconds??? kinda odd. maybe fix that.
+// This seems to probably be it jumping back to the last played segment.
 %new
 -(void)reloadPlayerStream
 {
@@ -220,6 +241,12 @@
             if ([sabrStream isStreamBad])
                 continue;
         }
+        if ([stream format] == 4) {
+            // hls case
+            TRHLSHandler *hlsStream = (TRHLSHandler*)stream;
+            if ([hlsStream isStreamBad])
+                continue;
+        }
         if ([stream format] == 2)
             return stream; // if they are using custom, **we use custom**
         if ([stream format] > [selectedStream format])
@@ -249,7 +276,7 @@
 {
     NSMutableArray *newStreams = [[NSMutableArray alloc] initWithCapacity:streams.count];
     for (YTStream *stream in streams) {
-        if ([stream format] == 5)
+        if ([stream format] == 5 || [stream format] == 4)
             continue;
         [newStreams addObject:stream];
     }
@@ -325,6 +352,8 @@
                 }
                 
                 [manifestStreams addObject:sabrStream];
+            } else if ([stream format] == 4) {
+                [manifestStreams addObject:stream];
             }
         }
         [streamManifest setValue:[manifestStreams copy] forKey:l(@"remoteStreams")];
@@ -376,6 +405,16 @@
             };
 
             [sabrStream start];
+        } else if ([selectedStream format] == 4) {
+            TRHLSHandler *hlsStream = (TRHLSHandler*)selectedStream;
+
+            __block MLPassThroughProxy *blockSelf = self;
+
+            hlsStream.reloadPlayerFunction = ^{
+                [blockSelf reloadPlayerStream];
+            };
+
+            [hlsStream start];
         }
         return YES;
     }
@@ -393,6 +432,7 @@
     [self setValue:selectedStream forKey:l(@"selectedStream")];
     [oldSelectedStream release];
 
+    NSLog(@"starting playback");
     if (selectedStream != nil)
     {
         if ([selectedStream format] == 5) {
@@ -409,6 +449,18 @@
             };
 
             [sabrStream start];
+        }
+        if ([selectedStream format] == 4) {
+            TRHLSHandler *hlsStream = (TRHLSHandler*)selectedStream;
+            NSLog(@"hls'ing");
+
+            __block MLPassThroughProxy *blockSelf = self;
+
+            hlsStream.reloadPlayerFunction = ^{
+                [blockSelf reloadPlayerStream];
+            };
+
+            [hlsStream start];
         }
         MLPlayer *delegate = [self delegate];
         NSURL *streamURL = [selectedStream URL];
